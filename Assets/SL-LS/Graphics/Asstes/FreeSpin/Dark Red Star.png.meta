@@ -1,0 +1,832 @@
+fileFormatVersion: 2
+guid: 25066b5eed31c4fc98f948cef2e6b47e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4196740754755210659
+    second: Dark Red Star_0
+  - first:
+      213: 5592986213533646281
+    second: Dark Red Star_1
+  - first:
+      213: 7918500170383094485
+    second: Dark Red Star_2
+  - first:
+      213: 6346684643938778651
+    second: Dark Red Star_3
+  - first:
+      213: -2690537878844894035
+    second: Dark Red Star_4
+  - first:
+      213: -582525060812511638
+    second: Dark Red Star_5
+  - first:
+      213: 6279618104326189627
+    second: Dark Red Star_6
+  - first:
+      213: -1387973005653707234
+    second: Dark Red Star_7
+  - first:
+      213: -6771020548297656447
+    second: Dark Red Star_8
+  - first:
+      213: 5560592967197678636
+    second: Dark Red Star_9
+  - first:
+      213: -3701401847181782081
+    second: Dark Red Star_10
+  - first:
+      213: -1671168596818264073
+    second: Dark Red Star_11
+  - first:
+      213: -1013663917145382931
+    second: Dark Red Star_12
+  - first:
+      213: 6974412435641471310
+    second: Dark Red Star_13
+  - first:
+      213: -3062742713015868090
+    second: Dark Red Star_14
+  - first:
+      213: -5406076030861722282
+    second: Dark Red Star_15
+  - first:
+      213: 8728252900950549157
+    second: Dark Red Star_16
+  - first:
+      213: -8128110864679111457
+    second: Dark Red Star_17
+  - first:
+      213: 6645925624318435618
+    second: Dark Red Star_18
+  - first:
+      213: 8904803596144368471
+    second: Dark Red Star_19
+  - first:
+      213: -5429936051578114795
+    second: Dark Red Star_20
+  - first:
+      213: -1852078679484357571
+    second: Dark Red Star_21
+  - first:
+      213: 3672630628045866910
+    second: Dark Red Star_22
+  - first:
+      213: -4346264210824661422
+    second: Dark Red Star_23
+  - first:
+      213: 3530338672652750844
+    second: Dark Red Star_24
+  - first:
+      213: -3677478122176744141
+    second: Dark Red Star_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Dark Red Star_0
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 29
+        width: 353
+        height: 339
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d523962d48e22c5c0800000000000000
+      internalID: -4196740754755210659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark Red Star_1
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 357
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cd745b04574e9d40800000000000000
+      internalID: 5592986213533646281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark Red Star_2
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 368
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d2fd8173f924ed60800000000000000
+      internalID: 7918500170383094485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark Red Star_3
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 367
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1eb567be04f31850800000000000000
+      internalID: 6346684643938778651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark Red Star_4
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 317
+        width: 37
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da497b4ed0a49aad0800000000000000
+      internalID: -2690537878844894035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark Red Star_5
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 354
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a66e1852b847ae7f0800000000000000
+      internalID: -582525060812511638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark Red Star_6
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 353
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b327971256fa52750800000000000000
+      internalID: 6279618104326189627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark Red Star_7
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 343
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e16fd28b7edecbce0800000000000000
+      internalID: -1387973005653707234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark Red Star_8
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 184
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 187f8db8fa08802a0800000000000000
+      internalID: -6771020548297656447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark Red Star_9
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 160
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2c5a56a7d13b2d40800000000000000
+      internalID: 5560592967197678636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark Red Star_10
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 122
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb351cf71aaf1acc0800000000000000
+      internalID: -3701401847181782081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark Red Star_11
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 89
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fffbd2f301dec8e0800000000000000
+      internalID: -1671168596818264073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark Red Star_12
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 43
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: def1be8b90ebee1f0800000000000000
+      internalID: -1013663917145382931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark Red Star_13
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 42
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e411a7f78271ac060800000000000000
+      internalID: 6974412435641471310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark Red Star_14
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 39
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 645e548cab3fe75d0800000000000000
+      internalID: -3062742713015868090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark Red Star_15
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 29
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65dbbb71e72c9f4b0800000000000000
+      internalID: -5406076030861722282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark Red Star_16
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 36
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a22ee6e4cbf02970800000000000000
+      internalID: 8728252900950549157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark Red Star_17
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 42
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd4fecfab36233f80800000000000000
+      internalID: -8128110864679111457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark Red Star_18
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 38
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 221aa29c4221b3c50800000000000000
+      internalID: 6645925624318435618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark Red Star_19
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 37
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75b5ec6e0b7349b70800000000000000
+      internalID: 8904803596144368471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark Red Star_20
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 39
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51d699c1eedf4a4b0800000000000000
+      internalID: -5429936051578114795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark Red Star_21
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 38
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d34a245f0481c46e0800000000000000
+      internalID: -1852078679484357571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark Red Star_22
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 34
+        width: 22
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e97c4e7091ec7f230800000000000000
+      internalID: 3672630628045866910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark Red Star_23
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 29
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2567dcd4ab7fea3c0800000000000000
+      internalID: -4346264210824661422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark Red Star_24
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 42
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cff8a4871584ef030800000000000000
+      internalID: 3530338672652750844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark Red Star_25
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 34
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 335726ac129f6fcc0800000000000000
+      internalID: -3677478122176744141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Dark Red Star_0: -4196740754755210659
+      Dark Red Star_1: 5592986213533646281
+      Dark Red Star_10: -3701401847181782081
+      Dark Red Star_11: -1671168596818264073
+      Dark Red Star_12: -1013663917145382931
+      Dark Red Star_13: 6974412435641471310
+      Dark Red Star_14: -3062742713015868090
+      Dark Red Star_15: -5406076030861722282
+      Dark Red Star_16: 8728252900950549157
+      Dark Red Star_17: -8128110864679111457
+      Dark Red Star_18: 6645925624318435618
+      Dark Red Star_19: 8904803596144368471
+      Dark Red Star_2: 7918500170383094485
+      Dark Red Star_20: -5429936051578114795
+      Dark Red Star_21: -1852078679484357571
+      Dark Red Star_22: 3672630628045866910
+      Dark Red Star_23: -4346264210824661422
+      Dark Red Star_24: 3530338672652750844
+      Dark Red Star_25: -3677478122176744141
+      Dark Red Star_3: 6346684643938778651
+      Dark Red Star_4: -2690537878844894035
+      Dark Red Star_5: -582525060812511638
+      Dark Red Star_6: 6279618104326189627
+      Dark Red Star_7: -1387973005653707234
+      Dark Red Star_8: -6771020548297656447
+      Dark Red Star_9: 5560592967197678636
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

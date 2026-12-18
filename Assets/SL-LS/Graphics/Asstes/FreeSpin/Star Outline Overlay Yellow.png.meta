@@ -1,0 +1,650 @@
+fileFormatVersion: 2
+guid: 2b3d1e2c3c20547eaac3646a8d7df386
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -21183232706126737
+    second: Star Outline Overlay Yellow_0
+  - first:
+      213: -437904723329890823
+    second: Star Outline Overlay Yellow_1
+  - first:
+      213: 944573767783005330
+    second: Star Outline Overlay Yellow_2
+  - first:
+      213: -7513127462055775552
+    second: Star Outline Overlay Yellow_3
+  - first:
+      213: -3037250797835454545
+    second: Star Outline Overlay Yellow_4
+  - first:
+      213: 5179642768933705717
+    second: Star Outline Overlay Yellow_5
+  - first:
+      213: 7231408832880647208
+    second: Star Outline Overlay Yellow_6
+  - first:
+      213: -72597303734337683
+    second: Star Outline Overlay Yellow_7
+  - first:
+      213: -4372423920440518800
+    second: Star Outline Overlay Yellow_8
+  - first:
+      213: -8103025814199477788
+    second: Star Outline Overlay Yellow_9
+  - first:
+      213: -3289864752987761245
+    second: Star Outline Overlay Yellow_10
+  - first:
+      213: -4938037545178313514
+    second: Star Outline Overlay Yellow_11
+  - first:
+      213: 7052366231896323962
+    second: Star Outline Overlay Yellow_12
+  - first:
+      213: 507091040541562918
+    second: Star Outline Overlay Yellow_13
+  - first:
+      213: 1330345569877730745
+    second: Star Outline Overlay Yellow_14
+  - first:
+      213: -5443595592217266125
+    second: Star Outline Overlay Yellow_15
+  - first:
+      213: 7328202882626153023
+    second: Star Outline Overlay Yellow_16
+  - first:
+      213: -5930098665591032118
+    second: Star Outline Overlay Yellow_17
+  - first:
+      213: 5413326045200669092
+    second: Star Outline Overlay Yellow_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Star Outline Overlay Yellow_0
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 71
+        width: 908
+        height: 880
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6c5b5b46fdb4bff0800000000000000
+      internalID: -21183232706126737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Yellow_1
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 941
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f5c47869ff3ce9f0800000000000000
+      internalID: -437904723329890823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Yellow_2
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 908
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29cbbd456dccb1d00800000000000000
+      internalID: 944573767783005330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Yellow_3
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 918
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c2fee721620cb790800000000000000
+      internalID: -7513127462055775552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Yellow_4
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 926
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa7fe3dcd7489d5d0800000000000000
+      internalID: -3037250797835454545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Yellow_5
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 903
+        width: 26
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f7d6b9c7a9c1e740800000000000000
+      internalID: 5179642768933705717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Yellow_6
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 926
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82c197515002b5460800000000000000
+      internalID: 7231408832880647208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Yellow_7
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 585
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6f734b03251efef0800000000000000
+      internalID: -72597303734337683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Yellow_8
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 470
+        width: 9
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 077d8b64c970253c0800000000000000
+      internalID: -4372423920440518800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Yellow_9
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 406
+        width: 22
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e9d1d224f44c8f80800000000000000
+      internalID: -8103025814199477788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Yellow_10
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 96
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a51617007d0852d0800000000000000
+      internalID: -3289864752987761245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Yellow_11
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 96
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dcca18f301987bb0800000000000000
+      internalID: -4938037545178313514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Yellow_12
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 71
+        width: 36
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a77f32e09b90fd160800000000000000
+      internalID: 7052366231896323962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Yellow_13
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 91
+        width: 38
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 628534c5d9c890700800000000000000
+      internalID: 507091040541562918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Yellow_14
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 86
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b5a3115f36567210800000000000000
+      internalID: 1330345569877730745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Yellow_15
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 94
+        width: 28
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 338f10976a67474b0800000000000000
+      internalID: -5443595592217266125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Yellow_16
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 81
+        width: 33
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3aececf1b103b560800000000000000
+      internalID: 7328202882626153023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Yellow_17
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 83
+        width: 20
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac6bd62ceae04bda0800000000000000
+      internalID: -5930098665591032118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Yellow_18
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 86
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a95e896b5fff1b40800000000000000
+      internalID: 5413326045200669092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Star Outline Overlay Yellow_0: -21183232706126737
+      Star Outline Overlay Yellow_1: -437904723329890823
+      Star Outline Overlay Yellow_10: -3289864752987761245
+      Star Outline Overlay Yellow_11: -4938037545178313514
+      Star Outline Overlay Yellow_12: 7052366231896323962
+      Star Outline Overlay Yellow_13: 507091040541562918
+      Star Outline Overlay Yellow_14: 1330345569877730745
+      Star Outline Overlay Yellow_15: -5443595592217266125
+      Star Outline Overlay Yellow_16: 7328202882626153023
+      Star Outline Overlay Yellow_17: -5930098665591032118
+      Star Outline Overlay Yellow_18: 5413326045200669092
+      Star Outline Overlay Yellow_2: 944573767783005330
+      Star Outline Overlay Yellow_3: -7513127462055775552
+      Star Outline Overlay Yellow_4: -3037250797835454545
+      Star Outline Overlay Yellow_5: 5179642768933705717
+      Star Outline Overlay Yellow_6: 7231408832880647208
+      Star Outline Overlay Yellow_7: -72597303734337683
+      Star Outline Overlay Yellow_8: -4372423920440518800
+      Star Outline Overlay Yellow_9: -8103025814199477788
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

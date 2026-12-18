@@ -1,0 +1,832 @@
+fileFormatVersion: 2
+guid: ad4e55ee36f3b46efbe45842f9964d9a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5725953698686786928
+    second: +1 spin Star_0
+  - first:
+      213: -2159802635945774688
+    second: +1 spin Star_1
+  - first:
+      213: -3070850560355124730
+    second: +1 spin Star_2
+  - first:
+      213: -7111221268753144247
+    second: +1 spin Star_3
+  - first:
+      213: -3900486862356331869
+    second: +1 spin Star_4
+  - first:
+      213: -6243836842436137586
+    second: +1 spin Star_5
+  - first:
+      213: 3901734935830489146
+    second: +1 spin Star_6
+  - first:
+      213: -1308759599840692159
+    second: +1 spin Star_7
+  - first:
+      213: -7140803297751867503
+    second: +1 spin Star_8
+  - first:
+      213: -3399972674426180836
+    second: +1 spin Star_9
+  - first:
+      213: 6999877751709125984
+    second: +1 spin Star_10
+  - first:
+      213: 6565832700937108083
+    second: +1 spin Star_11
+  - first:
+      213: 2666680928340287069
+    second: +1 spin Star_12
+  - first:
+      213: -7425402721054682240
+    second: +1 spin Star_13
+  - first:
+      213: -8501316111688807992
+    second: +1 spin Star_14
+  - first:
+      213: -3446976922753137967
+    second: +1 spin Star_15
+  - first:
+      213: -6489325455801603207
+    second: +1 spin Star_16
+  - first:
+      213: -856807208937064279
+    second: +1 spin Star_17
+  - first:
+      213: -8075396358417495673
+    second: +1 spin Star_18
+  - first:
+      213: -2704555095283054617
+    second: +1 spin Star_19
+  - first:
+      213: -565807783748591191
+    second: +1 spin Star_20
+  - first:
+      213: -422074400797761496
+    second: +1 spin Star_21
+  - first:
+      213: 3490073530676425693
+    second: +1 spin Star_22
+  - first:
+      213: -1468598204530576213
+    second: +1 spin Star_23
+  - first:
+      213: -5814257605636563630
+    second: +1 spin Star_24
+  - first:
+      213: 3806293182101256483
+    second: +1 spin Star_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: +1 spin Star_0
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 20
+        width: 361
+        height: 360
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 092a07dc2735980b0800000000000000
+      internalID: -5725953698686786928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: +1 spin Star_1
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 331
+        width: 38
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a1ff7b12f6d602e0800000000000000
+      internalID: -2159802635945774688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: +1 spin Star_2
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 284
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60a39b77fa52265d0800000000000000
+      internalID: -3070850560355124730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: +1 spin Star_3
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 258
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94624c4deeddf4d90800000000000000
+      internalID: -7111221268753144247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: +1 spin Star_4
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 242
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a24c264ddfaed9c0800000000000000
+      internalID: -3900486862356331869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: +1 spin Star_5
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 209
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8de81b197f6959a0800000000000000
+      internalID: -6243836842436137586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: +1 spin Star_6
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 199
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3868e9704fb52630800000000000000
+      internalID: 3901734935830489146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: +1 spin Star_7
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 194
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 148fc1bf31a56dde0800000000000000
+      internalID: -1308759599840692159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: +1 spin Star_8
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 184
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19fdf8afb35c6ec90800000000000000
+      internalID: -7140803297751867503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: +1 spin Star_9
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 179
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1beacecdded0d0d0800000000000000
+      internalID: -3399972674426180836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: +1 spin Star_10
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 182
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06d48cd6abf842160800000000000000
+      internalID: 6999877751709125984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: +1 spin Star_11
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 162
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37afff1ed068e1b50800000000000000
+      internalID: 6565832700937108083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: +1 spin Star_12
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 148
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5e1807fc24f10520800000000000000
+      internalID: 2666680928340287069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: +1 spin Star_13
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 130
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0831151119ba3f890800000000000000
+      internalID: -7425402721054682240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: +1 spin Star_14
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 139
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c9cb7fc902450a80800000000000000
+      internalID: -8501316111688807992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: +1 spin Star_15
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 131
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d2845a60c0e920d0800000000000000
+      internalID: -3446976922753137967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: +1 spin Star_16
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 74
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97bab0f31e841f5a0800000000000000
+      internalID: -6489325455801603207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: +1 spin Star_17
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 79
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a8ff4e02620c14f0800000000000000
+      internalID: -856807208937064279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: +1 spin Star_18
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 58
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 789ca0c1ccd6eef80800000000000000
+      internalID: -8075396358417495673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: +1 spin Star_19
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 65
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e74e2e587d777ad0800000000000000
+      internalID: -2704555095283054617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: +1 spin Star_20
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 58
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a1a38681d8d528f0800000000000000
+      internalID: -565807783748591191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: +1 spin Star_21
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 39
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 820e9a7919d742af0800000000000000
+      internalID: -422074400797761496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: +1 spin Star_22
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 38
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd336fb826b3f6030800000000000000
+      internalID: 3490073530676425693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: +1 spin Star_23
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 35
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba4bd25c6bd7e9be0800000000000000
+      internalID: -1468598204530576213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: +1 spin Star_24
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 35
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25d5b6f438b9f4fa0800000000000000
+      internalID: -5814257605636563630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: +1 spin Star_25
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 35
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 329f2268b7ba2d430800000000000000
+      internalID: 3806293182101256483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      +1 spin Star_0: -5725953698686786928
+      +1 spin Star_1: -2159802635945774688
+      +1 spin Star_10: 6999877751709125984
+      +1 spin Star_11: 6565832700937108083
+      +1 spin Star_12: 2666680928340287069
+      +1 spin Star_13: -7425402721054682240
+      +1 spin Star_14: -8501316111688807992
+      +1 spin Star_15: -3446976922753137967
+      +1 spin Star_16: -6489325455801603207
+      +1 spin Star_17: -856807208937064279
+      +1 spin Star_18: -8075396358417495673
+      +1 spin Star_19: -2704555095283054617
+      +1 spin Star_2: -3070850560355124730
+      +1 spin Star_20: -565807783748591191
+      +1 spin Star_21: -422074400797761496
+      +1 spin Star_22: 3490073530676425693
+      +1 spin Star_23: -1468598204530576213
+      +1 spin Star_24: -5814257605636563630
+      +1 spin Star_25: 3806293182101256483
+      +1 spin Star_3: -7111221268753144247
+      +1 spin Star_4: -3900486862356331869
+      +1 spin Star_5: -6243836842436137586
+      +1 spin Star_6: 3901734935830489146
+      +1 spin Star_7: -1308759599840692159
+      +1 spin Star_8: -7140803297751867503
+      +1 spin Star_9: -3399972674426180836
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

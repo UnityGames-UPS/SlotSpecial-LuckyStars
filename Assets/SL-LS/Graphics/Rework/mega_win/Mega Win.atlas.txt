@@ -1,0 +1,31 @@
+Mega Win.png
+size:2048,1323
+filter:Linear,Linear
+pma:true
+0000_00000
+bounds:1575,976,345,75
+offsets:0,78,345,230
+rotate:90
+1
+bounds:1090,171,512,418
+offsets:0,0,512,430
+2
+bounds:1550,33,496,185
+offsets:1,1,509,220
+3
+bounds:1090,591,486,383
+offsets:14,1,501,415
+4
+bounds:1090,2,450,167
+offsets:13,1,464,200
+Box
+bounds:1651,251,1070,310
+offsets:1,1,1072,312
+rotate:90
+Glowing White-Blue Star Flare
+bounds:2,51,971,1086
+offsets:152,91,1262,1246
+rotate:90
+Mega Win
+bounds:2,1024,1571,297
+offsets:182,129,1920,563

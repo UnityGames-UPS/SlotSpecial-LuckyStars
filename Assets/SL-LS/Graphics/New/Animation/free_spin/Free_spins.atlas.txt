@@ -1,0 +1,30 @@
+Free_spins.png
+size:1606,1893
+filter:Linear,Linear
+pma:true
+Blue lens effect
+bounds:1016,160,258,97
+offsets:60,23,408,144
+Iridescent Glossy Glass Bubble
+bounds:2,2,1012,949
+offsets:15,63,1080,1094
+Spins
+bounds:1258,1276,615,241
+offsets:1,1,617,243
+rotate:90
+download
+bounds:1016,361,590,588
+offsets:332,340,1254,1254
+rotate:90
+flare gloe
+bounds:2,953,1254,849
+offsets:0,213,1254,1254
+jackpot
+bounds:2,1804,970,87
+offsets:1,1,972,89
+star
+bounds:1016,15,142,143
+offsets:9,8,159,159
+you_won
+bounds:1016,259,392,100
+offsets:1,1,394,102

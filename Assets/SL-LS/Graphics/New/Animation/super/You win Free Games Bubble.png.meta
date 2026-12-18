@@ -1,0 +1,598 @@
+fileFormatVersion: 2
+guid: bb4b086e6b87e4fe082c53a8dff6c128
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6586110138588295688
+    second: You win Free Games Bubble_0
+  - first:
+      213: 3460591629499965702
+    second: You win Free Games Bubble_1
+  - first:
+      213: 4290417064722102125
+    second: You win Free Games Bubble_2
+  - first:
+      213: 8486410011551066877
+    second: You win Free Games Bubble_3
+  - first:
+      213: -5842129584182373207
+    second: You win Free Games Bubble_4
+  - first:
+      213: -5509769185600561440
+    second: You win Free Games Bubble_5
+  - first:
+      213: -2031411262053580402
+    second: You win Free Games Bubble_6
+  - first:
+      213: 7214862007402348508
+    second: You win Free Games Bubble_7
+  - first:
+      213: -4005328540691245740
+    second: You win Free Games Bubble_8
+  - first:
+      213: -2109686413713305938
+    second: You win Free Games Bubble_9
+  - first:
+      213: 2178840567815199480
+    second: You win Free Games Bubble_10
+  - first:
+      213: -3401034857157275001
+    second: You win Free Games Bubble_11
+  - first:
+      213: 919532539935149282
+    second: You win Free Games Bubble_12
+  - first:
+      213: 3311416336045721042
+    second: You win Free Games Bubble_13
+  - first:
+      213: 9033233978114171065
+    second: You win Free Games Bubble_14
+  - first:
+      213: 6954843454551990785
+    second: You win Free Games Bubble_15
+  - first:
+      213: 7278670118240169720
+    second: You win Free Games Bubble_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 0
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 0
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: You win Free Games Bubble_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 941
+        width: 1014
+        height: 951
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fd88d149bf6994a0800000000000000
+      internalID: -6586110138588295688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: You win Free Games Bubble_1
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 1734
+        width: 144
+        height: 145
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 601290580cd760030800000000000000
+      internalID: 3460591629499965702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: You win Free Games Bubble_2
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 1635
+        width: 260
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d67f809b69f9a8b30800000000000000
+      internalID: 4290417064722102125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: You win Free Games Bubble_3
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 1534
+        width: 175
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfae1dc41f8c5c570800000000000000
+      internalID: 8486410011551066877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: You win Free Games Bubble_4
+      rect:
+        serializedVersion: 2
+        x: 1226
+        y: 1534
+        width: 74
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a4520b98169ceea0800000000000000
+      internalID: -5842129584182373207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: You win Free Games Bubble_5
+      rect:
+        serializedVersion: 2
+        x: 1299
+        y: 1533
+        width: 110
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ee92e12e1e5983b0800000000000000
+      internalID: -5509769185600561440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: You win Free Games Bubble_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 90
+        width: 1256
+        height: 851
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e818194583afec3e0800000000000000
+      internalID: -2031411262053580402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: You win Free Games Bubble_7
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 941
+        width: 590
+        height: 592
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdfbdae05c6502460800000000000000
+      internalID: 7214862007402348508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: You win Free Games Bubble_8
+      rect:
+        serializedVersion: 2
+        x: 1257
+        y: 145
+        width: 243
+        height: 473
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4555d53d9e63a68c0800000000000000
+      internalID: -4005328540691245740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: You win Free Games Bubble_9
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 2
+        width: 349
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eae86236263e8b2e0800000000000000
+      internalID: -2109686413713305938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: You win Free Games Bubble_10
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 90
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fad5d2d3fbcc3e10800000000000000
+      internalID: 2178840567815199480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: You win Free Games Bubble_11
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 90
+        width: 25
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7825b6e11d81dc0d0800000000000000
+      internalID: -3401034857157275001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: You win Free Games Bubble_12
+      rect:
+        serializedVersion: 2
+        x: 381
+        y: 2
+        width: 102
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ec4f3229f5d2cc00800000000000000
+      internalID: 919532539935149282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: You win Free Games Bubble_13
+      rect:
+        serializedVersion: 2
+        x: 1257
+        y: 1
+        width: 243
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d54e6dec9384fd20800000000000000
+      internalID: 3311416336045721042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: You win Free Games Bubble_14
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 2
+        width: 48
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b0eb76617e7c5d70800000000000000
+      internalID: 9033233978114171065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: You win Free Games Bubble_15
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 1
+        width: 101
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 102a5090641948060800000000000000
+      internalID: 6954843454551990785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: You win Free Games Bubble_16
+      rect:
+        serializedVersion: 2
+        x: 662
+        y: 1
+        width: 311
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fea4f298e7030560800000000000000
+      internalID: 7278670118240169720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      You win Free Games Bubble_0: -6586110138588295688
+      You win Free Games Bubble_1: 3460591629499965702
+      You win Free Games Bubble_10: 2178840567815199480
+      You win Free Games Bubble_11: -3401034857157275001
+      You win Free Games Bubble_12: 919532539935149282
+      You win Free Games Bubble_13: 3311416336045721042
+      You win Free Games Bubble_14: 9033233978114171065
+      You win Free Games Bubble_15: 6954843454551990785
+      You win Free Games Bubble_16: 7278670118240169720
+      You win Free Games Bubble_2: 4290417064722102125
+      You win Free Games Bubble_3: 8486410011551066877
+      You win Free Games Bubble_4: -5842129584182373207
+      You win Free Games Bubble_5: -5509769185600561440
+      You win Free Games Bubble_6: -2031411262053580402
+      You win Free Games Bubble_7: 7214862007402348508
+      You win Free Games Bubble_8: -4005328540691245740
+      You win Free Games Bubble_9: -2109686413713305938
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

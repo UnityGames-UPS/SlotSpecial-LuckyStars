@@ -1,0 +1,36 @@
+Big win.png
+size:2022,1287
+filter:Linear,Linear
+pma:true
+0000_00000
+bounds:2,1210,345,75
+offsets:0,78,345,230
+1
+bounds:1437,788,497,396
+offsets:1,1,512,430
+rotate:90
+2
+bounds:1835,789,496,185
+offsets:1,1,509,220
+rotate:90
+3
+bounds:1437,300,486,383
+offsets:14,1,501,415
+rotate:90
+4
+bounds:1561,131,450,167
+offsets:13,1,464,200
+Big
+bounds:2,767,441,246
+offsets:1,1,443,248
+rotate:90
+Box
+bounds:2,2,1070,310
+offsets:1,1,1072,312
+Glowing White-Blue Star Flare
+bounds:349,314,971,1086
+offsets:152,91,1262,1246
+rotate:90
+Win
+bounds:1074,54,485,244
+offsets:1,1,487,246

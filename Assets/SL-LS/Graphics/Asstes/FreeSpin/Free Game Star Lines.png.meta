@@ -1,0 +1,1794 @@
+fileFormatVersion: 2
+guid: 3e0b65f8ec62d4782af391b7446c59de
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8763919507054528711
+    second: Free Game Star Lines_0
+  - first:
+      213: -3185742776350018524
+    second: Free Game Star Lines_1
+  - first:
+      213: -2463707614921557721
+    second: Free Game Star Lines_2
+  - first:
+      213: 1125702187381255205
+    second: Free Game Star Lines_3
+  - first:
+      213: -5821676432524979850
+    second: Free Game Star Lines_4
+  - first:
+      213: 3848678340671133797
+    second: Free Game Star Lines_5
+  - first:
+      213: -1796989941452654371
+    second: Free Game Star Lines_6
+  - first:
+      213: 1351548562453420078
+    second: Free Game Star Lines_7
+  - first:
+      213: -8761370593145119239
+    second: Free Game Star Lines_8
+  - first:
+      213: 4508627969852837503
+    second: Free Game Star Lines_9
+  - first:
+      213: -6504727856576254696
+    second: Free Game Star Lines_10
+  - first:
+      213: -3731917730513560393
+    second: Free Game Star Lines_11
+  - first:
+      213: 5738886577856534770
+    second: Free Game Star Lines_12
+  - first:
+      213: 5486096633154077279
+    second: Free Game Star Lines_13
+  - first:
+      213: 5523433013755144879
+    second: Free Game Star Lines_14
+  - first:
+      213: 6505390933269062724
+    second: Free Game Star Lines_15
+  - first:
+      213: -2354741052345924177
+    second: Free Game Star Lines_16
+  - first:
+      213: -8482400193062846360
+    second: Free Game Star Lines_17
+  - first:
+      213: -1976991862192103355
+    second: Free Game Star Lines_18
+  - first:
+      213: -3209258909457239415
+    second: Free Game Star Lines_19
+  - first:
+      213: -6625994672975662830
+    second: Free Game Star Lines_20
+  - first:
+      213: 1631154158236350526
+    second: Free Game Star Lines_21
+  - first:
+      213: -8559056570397012594
+    second: Free Game Star Lines_22
+  - first:
+      213: 9194607145647721144
+    second: Free Game Star Lines_23
+  - first:
+      213: -8787787014088339984
+    second: Free Game Star Lines_24
+  - first:
+      213: -6152704883422894026
+    second: Free Game Star Lines_25
+  - first:
+      213: -6956227116306602215
+    second: Free Game Star Lines_26
+  - first:
+      213: 6674945272316823886
+    second: Free Game Star Lines_27
+  - first:
+      213: 6952224635110651928
+    second: Free Game Star Lines_28
+  - first:
+      213: -2682388644539827366
+    second: Free Game Star Lines_29
+  - first:
+      213: -6308248665819581227
+    second: Free Game Star Lines_30
+  - first:
+      213: -1258090308511792029
+    second: Free Game Star Lines_31
+  - first:
+      213: 292031499652177647
+    second: Free Game Star Lines_32
+  - first:
+      213: 2891566236702353044
+    second: Free Game Star Lines_33
+  - first:
+      213: -555117729794064277
+    second: Free Game Star Lines_34
+  - first:
+      213: 8940406870638214498
+    second: Free Game Star Lines_35
+  - first:
+      213: -4861969965360104119
+    second: Free Game Star Lines_36
+  - first:
+      213: 8824639105149202196
+    second: Free Game Star Lines_37
+  - first:
+      213: 711227394477378173
+    second: Free Game Star Lines_38
+  - first:
+      213: 2448575331575210860
+    second: Free Game Star Lines_39
+  - first:
+      213: -4716924931239616499
+    second: Free Game Star Lines_40
+  - first:
+      213: -8604878422553127635
+    second: Free Game Star Lines_41
+  - first:
+      213: -436664110382605970
+    second: Free Game Star Lines_42
+  - first:
+      213: 3181277289903446213
+    second: Free Game Star Lines_43
+  - first:
+      213: 8817000868332050443
+    second: Free Game Star Lines_44
+  - first:
+      213: 665715396078352869
+    second: Free Game Star Lines_45
+  - first:
+      213: -2820107304068306085
+    second: Free Game Star Lines_46
+  - first:
+      213: -1504652735472607539
+    second: Free Game Star Lines_47
+  - first:
+      213: -6969492657837070391
+    second: Free Game Star Lines_48
+  - first:
+      213: -6350420808176592027
+    second: Free Game Star Lines_49
+  - first:
+      213: -6747961324365999594
+    second: Free Game Star Lines_50
+  - first:
+      213: -369501347783605874
+    second: Free Game Star Lines_51
+  - first:
+      213: -8690322850571054898
+    second: Free Game Star Lines_52
+  - first:
+      213: -2190755854094839096
+    second: Free Game Star Lines_53
+  - first:
+      213: -3047322936236968582
+    second: Free Game Star Lines_54
+  - first:
+      213: -5111777882194813826
+    second: Free Game Star Lines_55
+  - first:
+      213: 7595673655486488194
+    second: Free Game Star Lines_56
+  - first:
+      213: 4471834334949898439
+    second: Free Game Star Lines_57
+  - first:
+      213: 1984375492452358125
+    second: Free Game Star Lines_58
+  - first:
+      213: 6783809255276614657
+    second: Free Game Star Lines_59
+  - first:
+      213: -8061274938125584349
+    second: Free Game Star Lines_60
+  - first:
+      213: -3544247431767530084
+    second: Free Game Star Lines_61
+  - first:
+      213: 1385057594709101062
+    second: Free Game Star Lines_62
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Free Game Star Lines_0
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 904
+        width: 368
+        height: 352
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 937f5ed34ad406680800000000000000
+      internalID: -8763919507054528711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_1
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 1244
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 424f3edd2d7f9c3d0800000000000000
+      internalID: -3185742776350018524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_2
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 1240
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 729fc2e3af62fcdd0800000000000000
+      internalID: -2463707614921557721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_3
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 1254
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52c6db9dc2c4f9f00800000000000000
+      internalID: 1125702187381255205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_4
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 1234
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 671d5121120453fa0800000000000000
+      internalID: -5821676432524979850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_5
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 1241
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56851764f80496530800000000000000
+      internalID: 3848678340671133797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_6
+      rect:
+        serializedVersion: 2
+        x: 557
+        y: 1241
+        width: 12
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd8b3ca4b2fcf07e0800000000000000
+      internalID: -1796989941452654371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_7
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 1219
+        width: 19
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e28d9b9b14aa1c210800000000000000
+      internalID: 1351548562453420078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_8
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 915
+        width: 302
+        height: 298
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fd18028ddb596680800000000000000
+      internalID: -8761370593145119239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_9
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 1179
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7e0877304dd19e30800000000000000
+      internalID: 4508627969852837503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_10
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 1185
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81d2f2c5a709ab5a0800000000000000
+      internalID: -6504727856576254696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_11
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 1184
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bcd1cdb890953cc0800000000000000
+      internalID: -3731917730513560393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_12
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 1182
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f85567cfee94af40800000000000000
+      internalID: 5738886577856534770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_13
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 1186
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f528d9e32d7822c40800000000000000
+      internalID: 5486096633154077279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_14
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 1175
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faa6a85cf0d27ac40800000000000000
+      internalID: 5523433013755144879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_15
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 888
+        width: 331
+        height: 335
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 444ac86369ac74a50800000000000000
+      internalID: 6505390933269062724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_16
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 1187
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa544e42d77425fd0800000000000000
+      internalID: -2354741052345924177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_17
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 1183
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 860c8c157f5784a80800000000000000
+      internalID: -8482400193062846360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_18
+      rect:
+        serializedVersion: 2
+        x: 927
+        y: 1186
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 540a33a30605094e0800000000000000
+      internalID: -1976991862192103355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_19
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 1178
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9823b85760c6673d0800000000000000
+      internalID: -3209258909457239415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_20
+      rect:
+        serializedVersion: 2
+        x: 899
+        y: 1176
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 211b7a173fcbb04a0800000000000000
+      internalID: -6625994672975662830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_21
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 1136
+        width: 28
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e38349f801603a610800000000000000
+      internalID: 1631154158236350526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_22
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 1071
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8d4305a56f183980800000000000000
+      internalID: -8559056570397012594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_23
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 1052
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bac99ddb7ec99f70800000000000000
+      internalID: 9194607145647721144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_24
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 1040
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fd497735428b0680800000000000000
+      internalID: -8787787014088339984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_25
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 1048
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63864c7c1833d9aa0800000000000000
+      internalID: -6152704883422894026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_26
+      rect:
+        serializedVersion: 2
+        x: 749
+        y: 1021
+        width: 32
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 917ea9b1b44867f90800000000000000
+      internalID: -6956227116306602215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_27
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 1018
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e490e9b1c5b22ac50800000000000000
+      internalID: 6674945272316823886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_28
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 1004
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8187d7e98734b7060800000000000000
+      internalID: 6952224635110651928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_29
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 991
+        width: 13
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5b79ac5dbd36cad0800000000000000
+      internalID: -2682388644539827366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_30
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 1010
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d4fdfec2499478a0800000000000000
+      internalID: -6308248665819581227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_31
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 993
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3640bc1b78d5a8ee0800000000000000
+      internalID: -1258090308511792029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_32
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 976
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fee1ef70a118d0400800000000000000
+      internalID: 292031499652177647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_33
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 182
+        width: 286
+        height: 782
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 496282f0c28e02820800000000000000
+      internalID: 2891566236702353044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_34
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 442
+        width: 241
+        height: 521
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b608a1bad53db48f0800000000000000
+      internalID: -555117729794064277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_35
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 911
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26d3ad73ea4b21c70800000000000000
+      internalID: 8940406870638214498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_36
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 296
+        width: 286
+        height: 663
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94db71a8310d68cb0800000000000000
+      internalID: -4861969965360104119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_37
+      rect:
+        serializedVersion: 2
+        x: 945
+        y: 881
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41f607dd28a677a70800000000000000
+      internalID: 8824639105149202196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_38
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 881
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7ac95a0c89ced900800000000000000
+      internalID: 711227394477378173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_39
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 822
+        width: 6
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c63235c7a461bf120800000000000000
+      internalID: 2448575331575210860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_40
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 812
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d00674134cd1a8eb0800000000000000
+      internalID: -4716924931239616499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_41
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 655
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d251c405aa4559880800000000000000
+      internalID: -8604878422553127635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_42
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 667
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e699b7e1e48a0f9f0800000000000000
+      internalID: -436664110382605970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_43
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 512
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c856bc07da262c20800000000000000
+      internalID: 3181277289903446213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_44
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 179
+        width: 188
+        height: 292
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b081e3543974c5a70800000000000000
+      internalID: 8817000868332050443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_45
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 381
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e932c820a81d3900800000000000000
+      internalID: 665715396078352869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_46
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 366
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5b26883957fcd8d0800000000000000
+      internalID: -2820107304068306085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_47
+      rect:
+        serializedVersion: 2
+        x: 691
+        y: 185
+        width: 157
+        height: 141
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dced5df1f466e1be0800000000000000
+      internalID: -1504652735472607539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_48
+      rect:
+        serializedVersion: 2
+        x: 691
+        y: 241
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c7ade88a53674f90800000000000000
+      internalID: -6969492657837070391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_49
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 182
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56b9262cbe5ced7a0800000000000000
+      internalID: -6350420808176592027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_50
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 184
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 612171f7dec6a52a0800000000000000
+      internalID: -6747961324365999594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_51
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 184
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e81845d5b744fdaf0800000000000000
+      internalID: -369501347783605874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_52
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 185
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec090442965c56780800000000000000
+      internalID: -8690322850571054898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_53
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 181
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c2d117682fd891e0800000000000000
+      internalID: -2190755854094839096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_54
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 186
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a75f1b55febb5b5d0800000000000000
+      internalID: -3047322936236968582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_55
+      rect:
+        serializedVersion: 2
+        x: 743
+        y: 191
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7c541979115f09b0800000000000000
+      internalID: -5111777882194813826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_56
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 190
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28e901132f0496960800000000000000
+      internalID: 7595673655486488194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_57
+      rect:
+        serializedVersion: 2
+        x: 766
+        y: 186
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c8751582a52f0e30800000000000000
+      internalID: 4471834334949898439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_58
+      rect:
+        serializedVersion: 2
+        x: 771
+        y: 186
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de71d982ffae98b10800000000000000
+      internalID: 1984375492452358125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_59
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 189
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10415c4539ee42e50800000000000000
+      internalID: 6783809255276614657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_60
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 187
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 328f34c7729902090800000000000000
+      internalID: -8061274938125584349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_61
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 184
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c95e7613dbd40dec0800000000000000
+      internalID: -3544247431767530084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Free Game Star Lines_62
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 182
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60ac7164b86b83310800000000000000
+      internalID: 1385057594709101062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Free Game Star Lines_0: -8763919507054528711
+      Free Game Star Lines_1: -3185742776350018524
+      Free Game Star Lines_10: -6504727856576254696
+      Free Game Star Lines_11: -3731917730513560393
+      Free Game Star Lines_12: 5738886577856534770
+      Free Game Star Lines_13: 5486096633154077279
+      Free Game Star Lines_14: 5523433013755144879
+      Free Game Star Lines_15: 6505390933269062724
+      Free Game Star Lines_16: -2354741052345924177
+      Free Game Star Lines_17: -8482400193062846360
+      Free Game Star Lines_18: -1976991862192103355
+      Free Game Star Lines_19: -3209258909457239415
+      Free Game Star Lines_2: -2463707614921557721
+      Free Game Star Lines_20: -6625994672975662830
+      Free Game Star Lines_21: 1631154158236350526
+      Free Game Star Lines_22: -8559056570397012594
+      Free Game Star Lines_23: 9194607145647721144
+      Free Game Star Lines_24: -8787787014088339984
+      Free Game Star Lines_25: -6152704883422894026
+      Free Game Star Lines_26: -6956227116306602215
+      Free Game Star Lines_27: 6674945272316823886
+      Free Game Star Lines_28: 6952224635110651928
+      Free Game Star Lines_29: -2682388644539827366
+      Free Game Star Lines_3: 1125702187381255205
+      Free Game Star Lines_30: -6308248665819581227
+      Free Game Star Lines_31: -1258090308511792029
+      Free Game Star Lines_32: 292031499652177647
+      Free Game Star Lines_33: 2891566236702353044
+      Free Game Star Lines_34: -555117729794064277
+      Free Game Star Lines_35: 8940406870638214498
+      Free Game Star Lines_36: -4861969965360104119
+      Free Game Star Lines_37: 8824639105149202196
+      Free Game Star Lines_38: 711227394477378173
+      Free Game Star Lines_39: 2448575331575210860
+      Free Game Star Lines_4: -5821676432524979850
+      Free Game Star Lines_40: -4716924931239616499
+      Free Game Star Lines_41: -8604878422553127635
+      Free Game Star Lines_42: -436664110382605970
+      Free Game Star Lines_43: 3181277289903446213
+      Free Game Star Lines_44: 8817000868332050443
+      Free Game Star Lines_45: 665715396078352869
+      Free Game Star Lines_46: -2820107304068306085
+      Free Game Star Lines_47: -1504652735472607539
+      Free Game Star Lines_48: -6969492657837070391
+      Free Game Star Lines_49: -6350420808176592027
+      Free Game Star Lines_5: 3848678340671133797
+      Free Game Star Lines_50: -6747961324365999594
+      Free Game Star Lines_51: -369501347783605874
+      Free Game Star Lines_52: -8690322850571054898
+      Free Game Star Lines_53: -2190755854094839096
+      Free Game Star Lines_54: -3047322936236968582
+      Free Game Star Lines_55: -5111777882194813826
+      Free Game Star Lines_56: 7595673655486488194
+      Free Game Star Lines_57: 4471834334949898439
+      Free Game Star Lines_58: 1984375492452358125
+      Free Game Star Lines_59: 6783809255276614657
+      Free Game Star Lines_6: -1796989941452654371
+      Free Game Star Lines_60: -8061274938125584349
+      Free Game Star Lines_61: -3544247431767530084
+      Free Game Star Lines_62: 1385057594709101062
+      Free Game Star Lines_7: 1351548562453420078
+      Free Game Star Lines_8: -8761370593145119239
+      Free Game Star Lines_9: 4508627969852837503
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

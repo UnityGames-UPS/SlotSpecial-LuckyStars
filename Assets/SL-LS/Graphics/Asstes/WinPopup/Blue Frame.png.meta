@@ -1,0 +1,433 @@
+fileFormatVersion: 2
+guid: abbd750ce567d477db8d730c139d343c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3915136955263921391
+    second: Blue Frame_0
+  - first:
+      213: -4659704611380737017
+    second: Blue Frame_1
+  - first:
+      213: 1049708421076526579
+    second: Blue Frame_2
+  - first:
+      213: 5387939372100911456
+    second: Blue Frame_3
+  - first:
+      213: 1275636326212361468
+    second: Blue Frame_4
+  - first:
+      213: 424802739810733022
+    second: Blue Frame_5
+  - first:
+      213: 246080534750141495
+    second: Blue Frame_6
+  - first:
+      213: -2979774459827361131
+    second: Blue Frame_7
+  - first:
+      213: 2461622803279468239
+    second: Blue Frame_8
+  - first:
+      213: -97056844378212733
+    second: Blue Frame_9
+  - first:
+      213: 6993654745627220248
+    second: Blue Frame_10
+  - first:
+      213: 3212623807903657154
+    second: Blue Frame_11
+  - first:
+      213: 2845120880026784582
+    second: Blue Frame_12
+  - first:
+      213: 8957465701830020113
+    second: Blue Frame_13
+  - first:
+      213: 6679540656935966611
+    second: Blue Frame_14
+  - first:
+      213: -3575414377906522923
+    second: Blue Frame_15
+  - first:
+      213: -922638563985507299
+    second: Blue Frame_16
+  - first:
+      213: 9052667369723207296
+    second: Blue Frame_17
+  - first:
+      213: -2552341877342434101
+    second: Blue Frame_18
+  - first:
+      213: 5880294606579989944
+    second: Blue Frame_19
+  - first:
+      213: -7228066136833964500
+    second: Blue Frame_20
+  - first:
+      213: 6193470830816495025
+    second: Blue Frame_21
+  - first:
+      213: 7108827793730688817
+    second: Blue Frame_22
+  - first:
+      213: -8051488513715358298
+    second: Blue Frame_23
+  - first:
+      213: -7936305955619896303
+    second: Blue Frame_24
+  - first:
+      213: -7549292860002793603
+    second: Blue Frame_25
+  - first:
+      213: 1047334739813960720
+    second: Blue Frame_26
+  - first:
+      213: 1368793811464877992
+    second: Blue Frame_27
+  - first:
+      213: 7664542458863121017
+    second: Blue Frame_28
+  - first:
+      213: -3720022176320195226
+    second: Blue Frame_29
+  - first:
+      213: -6816668616610885768
+    second: Blue Frame_30
+  - first:
+      213: 6547544542496308815
+    second: Blue Frame_31
+  - first:
+      213: -4500044513296300808
+    second: Blue Frame_32
+  - first:
+      213: -2480702481457924990
+    second: Blue Frame_33
+  - first:
+      213: 7068805207744546588
+    second: Blue Frame_34
+  - first:
+      213: -1205348917505563821
+    second: Blue Frame_35
+  - first:
+      213: 8006229733342595507
+    second: Blue Frame_36
+  - first:
+      213: 3420071797632343232
+    second: Blue Frame_37
+  - first:
+      213: 4809922350645235914
+    second: Blue Frame_38
+  - first:
+      213: -927222501954282768
+    second: Blue Frame_39
+  - first:
+      213: -4844882182631003977
+    second: Blue Frame_40
+  - first:
+      213: 2159381108584020761
+    second: Blue Frame_41
+  - first:
+      213: -1271047445821596509
+    second: Blue Frame_42
+  - first:
+      213: 6243076854986908060
+    second: Blue Frame_43
+  - first:
+      213: 5309082980120490494
+    second: Blue Frame_44
+  - first:
+      213: -3333762041875460066
+    second: Blue Frame_45
+  - first:
+      213: -2641016394681175884
+    second: Blue Frame_46
+  - first:
+      213: -86290137530982156
+    second: Blue Frame_47
+  - first:
+      213: 2306702173125318259
+    second: Blue Frame_48
+  - first:
+      213: -3992790376904742365
+    second: Blue Frame_49
+  - first:
+      213: -8209662516744873161
+    second: Blue Frame_50
+  - first:
+      213: 6854964022034358026
+    second: Blue Frame_51
+  - first:
+      213: -6754497212217432058
+    second: Blue Frame_52
+  - first:
+      213: 7600287726246288934
+    second: Blue Frame_53
+  - first:
+      213: -1640261206135017647
+    second: Blue Frame_54
+  - first:
+      213: 2900672615683633392
+    second: Blue Frame_55
+  - first:
+      213: 1516312696695707580
+    second: Blue Frame_56
+  - first:
+      213: -5192668831736507813
+    second: Blue Frame_57
+  - first:
+      213: 4856803200729704106
+    second: Blue Frame_58
+  - first:
+      213: -8490067536918694792
+    second: Blue Frame_59
+  - first:
+      213: 4472015121060068724
+    second: Blue Frame_60
+  - first:
+      213: -8762900584973422194
+    second: Blue Frame_61
+  - first:
+      213: 2174579481073211943
+    second: Blue Frame_62
+  - first:
+      213: 2730888428752657685
+    second: Blue Frame_63
+  - first:
+      213: -1059334664888151878
+    second: Blue Frame_64
+  - first:
+      213: -1772732128725723414
+    second: Blue Frame_65
+  - first:
+      213: -8927234813496555980
+    second: Blue Frame_66
+  - first:
+      213: 8017849611566405689
+    second: Blue Frame_67
+  - first:
+      213: -2549036239634273033
+    second: Blue Frame_68
+  - first:
+      213: 6376358489065535243
+    second: Blue Frame_69
+  - first:
+      213: 1965184508082859297
+    second: Blue Frame_70
+  - first:
+      213: 6454275155993471493
+    second: Blue Frame_71
+  - first:
+      213: 7504767485112643078
+    second: Blue Frame_72
+  - first:
+      213: -6531743452685645218
+    second: Blue Frame_73
+  - first:
+      213: 4534053305574433261
+    second: Blue Frame_74
+  - first:
+      213: -8020489552945215340
+    second: Blue Frame_75
+  - first:
+      213: 7994326030279797547
+    second: Blue Frame_76
+  - first:
+      213: 2858623851261466804
+    second: Blue Frame_77
+  - first:
+      213: 2261400002643746967
+    second: Blue Frame_78
+  - first:
+      213: 4549433202198521660
+    second: Blue Frame_79
+  - first:
+      213: 4295037396912431537
+    second: Blue Frame_80
+  - first:
+      213: 660430400565889286
+    second: Blue Frame_81
+  - first:
+      213: 3253706318174446681
+    second: Blue Frame_82
+  - first:
+      213: -1782032468904961017
+    second: Blue Frame_83
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Blue Frame_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 383
+        width: 1024
+        height: 234
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: feca289415c555630800000000000000
+      internalID: 3915136955263921391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":1024.0,"y":1024.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Blue Frame_0: 3915136955263921391
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

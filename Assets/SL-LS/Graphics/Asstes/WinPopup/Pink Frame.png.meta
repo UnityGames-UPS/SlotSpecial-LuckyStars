@@ -1,0 +1,301 @@
+fileFormatVersion: 2
+guid: e99def2a9a462481398b4e9afd6c3b02
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1560459443826087452
+    second: Pink Frame_0
+  - first:
+      213: 1248593392810346457
+    second: Pink Frame_1
+  - first:
+      213: 1065059908285794676
+    second: Pink Frame_2
+  - first:
+      213: -1458242771341408719
+    second: Pink Frame_3
+  - first:
+      213: 6039848336507237850
+    second: Pink Frame_4
+  - first:
+      213: 9011041241574763302
+    second: Pink Frame_5
+  - first:
+      213: 1627770294654157758
+    second: Pink Frame_6
+  - first:
+      213: -2808056692760117110
+    second: Pink Frame_7
+  - first:
+      213: 7498935343884677011
+    second: Pink Frame_8
+  - first:
+      213: 3448465303713508
+    second: Pink Frame_9
+  - first:
+      213: 3192166795560939180
+    second: Pink Frame_10
+  - first:
+      213: 3097746379683664973
+    second: Pink Frame_11
+  - first:
+      213: 3879473729656614531
+    second: Pink Frame_12
+  - first:
+      213: 2793389769083913305
+    second: Pink Frame_13
+  - first:
+      213: 4745009338319775719
+    second: Pink Frame_14
+  - first:
+      213: 4876932921234510403
+    second: Pink Frame_15
+  - first:
+      213: 387461156404837297
+    second: Pink Frame_16
+  - first:
+      213: 4498604856466890716
+    second: Pink Frame_17
+  - first:
+      213: 2389274231563707820
+    second: Pink Frame_18
+  - first:
+      213: -3876518944675748707
+    second: Pink Frame_19
+  - first:
+      213: -8133568556997208975
+    second: Pink Frame_20
+  - first:
+      213: -1506643678740903362
+    second: Pink Frame_21
+  - first:
+      213: 840054720383963936
+    second: Pink Frame_22
+  - first:
+      213: 7890287102761524587
+    second: Pink Frame_23
+  - first:
+      213: -9113429481221781357
+    second: Pink Frame_24
+  - first:
+      213: 1028096203627985051
+    second: Pink Frame_25
+  - first:
+      213: -5596282407063029625
+    second: Pink Frame_26
+  - first:
+      213: -9128852321010427103
+    second: Pink Frame_27
+  - first:
+      213: 6969659777685767669
+    second: Pink Frame_28
+  - first:
+      213: -8546760603255599535
+    second: Pink Frame_29
+  - first:
+      213: -821075251950850385
+    second: Pink Frame_30
+  - first:
+      213: 1927308008395762748
+    second: Pink Frame_31
+  - first:
+      213: 1140857879978254561
+    second: Pink Frame_32
+  - first:
+      213: -6986121341445211828
+    second: Pink Frame_33
+  - first:
+      213: 7603139443090861082
+    second: Pink Frame_34
+  - first:
+      213: 8578845951315558419
+    second: Pink Frame_35
+  - first:
+      213: 9199057030561500771
+    second: Pink Frame_36
+  - first:
+      213: -3617451124760701958
+    second: Pink Frame_37
+  - first:
+      213: -2174718150072736359
+    second: Pink Frame_38
+  - first:
+      213: -2617593203319835342
+    second: Pink Frame_39
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Pink Frame_0
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 220
+        width: 901
+        height: 691
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 60, y: 30, z: 60, w: 70}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1658a3b89dd7a510800000000000000
+      internalID: 1560459443826087452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 6322b8c42be3046f28c8210edbd62779
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":1024.0,"y":1024.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Pink Frame_0: 1560459443826087452
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

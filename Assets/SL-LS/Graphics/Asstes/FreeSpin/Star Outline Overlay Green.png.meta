@@ -1,0 +1,650 @@
+fileFormatVersion: 2
+guid: ad60f56f1fc9946cbbd84cd3f6205bcf
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7838391943086630787
+    second: Star Outline Overlay Green_0
+  - first:
+      213: -7663019554582164306
+    second: Star Outline Overlay Green_1
+  - first:
+      213: 2578616854976193535
+    second: Star Outline Overlay Green_2
+  - first:
+      213: 1395307302625656023
+    second: Star Outline Overlay Green_3
+  - first:
+      213: -176613302753996437
+    second: Star Outline Overlay Green_4
+  - first:
+      213: -8309247975870686197
+    second: Star Outline Overlay Green_5
+  - first:
+      213: 7802781503457815894
+    second: Star Outline Overlay Green_6
+  - first:
+      213: -1323508738346063820
+    second: Star Outline Overlay Green_7
+  - first:
+      213: 6128582485454052601
+    second: Star Outline Overlay Green_8
+  - first:
+      213: -3431487609957346633
+    second: Star Outline Overlay Green_9
+  - first:
+      213: -1470297123168739963
+    second: Star Outline Overlay Green_10
+  - first:
+      213: 1962107664537046348
+    second: Star Outline Overlay Green_11
+  - first:
+      213: -3475245203241138506
+    second: Star Outline Overlay Green_12
+  - first:
+      213: 3346255503040406060
+    second: Star Outline Overlay Green_13
+  - first:
+      213: -8390318808422948797
+    second: Star Outline Overlay Green_14
+  - first:
+      213: -6734990272450279848
+    second: Star Outline Overlay Green_15
+  - first:
+      213: -6163281324276170715
+    second: Star Outline Overlay Green_16
+  - first:
+      213: -5321055915402007950
+    second: Star Outline Overlay Green_17
+  - first:
+      213: 7830819397538388821
+    second: Star Outline Overlay Green_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Star Outline Overlay Green_0
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 71
+        width: 908
+        height: 880
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d78990eae00783390800000000000000
+      internalID: -7838391943086630787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Green_1
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 941
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eac0246c05c77a590800000000000000
+      internalID: -7663019554582164306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Green_2
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 908
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff3e0b41e5619c320800000000000000
+      internalID: 2578616854976193535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Green_3
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 918
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dcb28d59902d5310800000000000000
+      internalID: 1395307302625656023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Green_4
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 926
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b615dba032b8c8df0800000000000000
+      internalID: -176613302753996437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Green_5
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 903
+        width: 26
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0c189f7dfe9fac80800000000000000
+      internalID: -8309247975870686197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Green_6
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 926
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65d679dbf6c094c60800000000000000
+      internalID: 7802781503457815894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Green_7
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 585
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 438e1c190d3f1ade0800000000000000
+      internalID: -1323508738346063820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Green_8
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 470
+        width: 9
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fc5b26cc491d0550800000000000000
+      internalID: 6128582485454052601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Green_9
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 406
+        width: 22
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b296551338e060d0800000000000000
+      internalID: -3431487609957346633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Green_10
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 96
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58d9f337e84789be0800000000000000
+      internalID: -1470297123168739963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Green_11
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 96
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4d4dc3768eca3b10800000000000000
+      internalID: 1962107664537046348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Green_12
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 71
+        width: 36
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b68e6976e275cfc0800000000000000
+      internalID: -3475245203241138506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Green_13
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 91
+        width: 38
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c226b6a96a9407e20800000000000000
+      internalID: 3346255503040406060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Green_14
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 86
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 340ebaf5f799f8b80800000000000000
+      internalID: -8390318808422948797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Green_15
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 94
+        width: 28
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 856c3ecd7028882a0800000000000000
+      internalID: -6734990272450279848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Green_16
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 81
+        width: 33
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52048bf3a40a77aa0800000000000000
+      internalID: -6163281324276170715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Green_17
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 83
+        width: 20
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27ae87c46dfc726b0800000000000000
+      internalID: -5321055915402007950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star Outline Overlay Green_18
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 86
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55b938aa0c8acac60800000000000000
+      internalID: 7830819397538388821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Star Outline Overlay Green_0: -7838391943086630787
+      Star Outline Overlay Green_1: -7663019554582164306
+      Star Outline Overlay Green_10: -1470297123168739963
+      Star Outline Overlay Green_11: 1962107664537046348
+      Star Outline Overlay Green_12: -3475245203241138506
+      Star Outline Overlay Green_13: 3346255503040406060
+      Star Outline Overlay Green_14: -8390318808422948797
+      Star Outline Overlay Green_15: -6734990272450279848
+      Star Outline Overlay Green_16: -6163281324276170715
+      Star Outline Overlay Green_17: -5321055915402007950
+      Star Outline Overlay Green_18: 7830819397538388821
+      Star Outline Overlay Green_2: 2578616854976193535
+      Star Outline Overlay Green_3: 1395307302625656023
+      Star Outline Overlay Green_4: -176613302753996437
+      Star Outline Overlay Green_5: -8309247975870686197
+      Star Outline Overlay Green_6: 7802781503457815894
+      Star Outline Overlay Green_7: -1323508738346063820
+      Star Outline Overlay Green_8: 6128582485454052601
+      Star Outline Overlay Green_9: -3431487609957346633
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
