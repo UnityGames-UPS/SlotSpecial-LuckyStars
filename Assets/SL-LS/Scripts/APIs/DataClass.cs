@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using System;
+using System.Linq;
+using Newtonsoft.Json;
 
 [Serializable]
 public class AuthTokenData
@@ -101,46 +103,27 @@ public class Player
 [Serializable]
 public class Features
 {
-    public PrizeWheel prizeWheel { get; set; }
-    public FreeGames freeGames { get; set; }
-    public FishingBonus fishingBonus { get; set; }
+    public BucksPays bucksPays { get; set; }
+    // jackpotBonus / jackpots config is not read: the bonus result carries what the client shows.
 }
 
 [Serializable]
-public class PrizeWheel
+public class BucksPays
 {
-    public List<WheelSlice> slices { get; set; }
+    public bool enabled { get; set; }
+    public StarValues redStar { get; set; }
+    public StarValues yellowStar { get; set; }
+    public StarValues greenStar { get; set; }
 }
 
+/// <summary>Possible multipliers of one star colour; a star's cash value is multiplier x total bet.</summary>
 [Serializable]
-public class WheelSlice
+public class StarValues
 {
-    public string type { get; set; }   // "free_games", "fishing_bonus", "instant_win", "progressive"
-    public double value { get; set; }  // only sent for instant_win / progressive
-    public int weight { get; set; }
-}
-
-[Serializable]
-public class FreeGames
-{
-    public List<FreeGameOption> options { get; set; }
-    public bool pendingChoice { get; set; }
-}
-
-[Serializable]
-public class FreeGameOption
-{
-    public int spins { get; set; }
-    public int scatterWeight { get; set; }
-    public int scatterSymbolId { get; set; }
-    public double scatterValueMultiplier { get; set; }
-}
-
-[Serializable]
-public class FishingBonus
-{
-    public List<int> lureSymbolIds { get; set; }
-    public List<double> winMultipliers { get; set; }
+    public List<double> values { get; set; }
+    public List<int> weights { get; set; }
+    public double minMultiplier { get; set; }
+    public double maxMultiplier { get; set; }
 }
 
 [Serializable]
@@ -161,7 +144,7 @@ public class Symbol
     public int id { get; set; }
     public string name { get; set; }
     public List<int> multiplier { get; set; }
-    public string description { get; set; } // "wild", "high", "mid", "low", "feature", "scatter"
+    public string description { get; set; } // "blank", "bucks", "scatter", "bonus"
 }
 
 // Result Data Classes
@@ -169,101 +152,130 @@ public class Symbol
 [Serializable]
 public class Payload
 {
+    public double betAmountPerLine { get; set; }
     public double totalBetAmount { get; set; }
     public double winAmount { get; set; }
-    public List<LineWin> lineWins { get; set; }
-    public bool prizeWheelTriggered { get; set; }
-    public PrizeWheelResult prizeWheelResult { get; set; }
-    public List<WheelSlice> prizeWheelSlices { get; set; }
-    public bool pendingFreeGamesChoice { get; set; }
-    public List<FreeGameOption> freeGamesOptions { get; set; } // sent with pendingFreeGamesChoice
-    public FreeGamesResult freeGames { get; set; }             // BONUS reply and every free spin
+    public double linesWinAmount { get; set; }
     public double grandTotalWin { get; set; }
-    public bool isRespin { get; set; }
-    public int respinCount { get; set; }
-    public bool isFreeSpinTriggered { get; set; }
+    public BucksPaysResult bucksPays { get; set; }
+    public ScatterWins scatterWins { get; set; }
+    public JackpotBonusResult jackpotBonus { get; set; }
+    public bool isJackpotBonusActive { get; set; }
+    public bool isJackpotBonusTriggered { get; set; }
     public bool isFreeSpinActive { get; set; }
-    public int freespinCount { get; set; }
+    public bool isFreeSpinTriggered { get; set; }
+    public int freeSpinCount { get; set; }
+    public bool jackpotTriggered { get; set; }
+    public double jackpotAmount { get; set; }
+    public double inBalance { get; set; }
+    public double outBalance { get; set; }
 }
 
 [Serializable]
-public class PrizeWheelResult
+public class BucksPaysResult
 {
-    public int sliceIndex { get; set; }
-    public string type { get; set; }   // "free_games", "fishing_bonus", "instant_win", "progressive"
-    public double value { get; set; }
-    public double winCash { get; set; }
-    public ProgressivePrizeWheel progressivePrizeWheel { get; set; } // only when type == "progressive"
+    public List<StarHit> stars { get; set; }
+    public double totalBucksWin { get; set; }
 }
 
+/// <summary>One paying star on the grid: matrix[row][col].</summary>
 [Serializable]
-public class ProgressivePrizeWheel
-{
-    public bool triggered { get; set; }
-    public int sliceIndex { get; set; }
-    public string prizeName { get; set; }  // "diamond", "gold", "silver"
-    public double multiplier { get; set; }
-    public double winCash { get; set; }
-    public Dictionary<string, double> prizes { get; set; } // prize name -> cash value
-    public List<ProgressiveSlice> slices { get; set; }
-}
-
-[Serializable]
-public class ProgressiveSlice
-{
-    public string name { get; set; }
-    public string type { get; set; }
-    public double value { get; set; }
-    public double multiplier { get; set; }
-}
-
-[Serializable]
-public class FreeGamesResult
-{
-    public bool triggered { get; set; }
-    public bool active { get; set; }
-    public int spinsRemaining { get; set; }
-    public int totalSpins { get; set; }
-    public int totalFreeGamesCount { get; set; }
-    public int completedFreeGamesCount { get; set; }
-    public double totalWinCash { get; set; }
-    public FreeGamesChoice optionChosen { get; set; }
-}
-
-[Serializable]
-public class FreeGamesChoice
-{
-    public int choiceIndex { get; set; }
-    public int spins { get; set; }
-    public int scatterSymbolId { get; set; }
-    public double scatterMultiplier { get; set; }
-}
-
-[Serializable]
-public class LineWin
-{
-    public int lineIndex { get; set; }
-    public List<LinePosition> positions { get; set; } // backend: [{ "position": [row, col] }]
-    [Newtonsoft.Json.JsonIgnore]
-    public List<MatchedPosition> matchedPositions =>
-        positions?.ConvertAll(p => new MatchedPosition { row = p.position[0], col = p.position[1] }) ?? new List<MatchedPosition>();
-    public List<int> symbolIds { get; set; }
-    public int basePayout { get; set; }
-    public int winInCredits { get; set; }
-    public double winInCash { get; set; }
-    public int matchLength { get; set; }
-    public int lineMultiplier { get; set; }
-}
-
-[Serializable]
-public class LinePosition
-{
-    public List<int> position { get; set; }
-}
-
-[Serializable]
-public class MatchedPosition
+public class StarHit
 {
     public int row { get; set; }
     public int col { get; set; }
+    public int symbolId { get; set; }
+    public string type { get; set; } // "RED_STAR", "YELLOW_STAR", "GREEN_STAR"
+    public double multiplier { get; set; }
+    public double valueCash { get; set; }
+}
+
+[Serializable]
+public class ScatterWins
+{
+    public int scattersCount { get; set; }
+    public List<ScatterHit> scatterHits { get; set; }
+    public int totalSpinsAwarded { get; set; }
+    public bool jackpotBonusTriggered { get; set; }
+}
+
+[Serializable]
+public class ScatterHit
+{
+    public int row { get; set; }
+    public int col { get; set; }
+    public int symbolId { get; set; }
+    public int spinsAwarded { get; set; }
+}
+
+/// <summary>
+/// Jackpot bonus (free games) state, sent on the trigger spin and with every bonus spin.
+/// Reel i, line i and star column i go together: green (mini), yellow (grand), red (major).
+/// </summary>
+[Serializable]
+public class JackpotBonusResult
+{
+    public bool active { get; set; }
+    public int spinsRemaining { get; set; }
+    public int totalSpins { get; set; }
+    public int spinsWonInRound { get; set; }
+    public BonusLine miniLine { get; set; }
+    public BonusLine grandLine { get; set; }
+    public BonusLine majorLine { get; set; }
+    public double totalBonusWinCash { get; set; } // whole bonus so far, not this spin
+    public bool isCompleted { get; set; }
+    public List<ScatterHit> triggerScatterPositions { get; set; }
+    public BonusReel currentBonusReel { get; set; } // missing on the trigger spin
+
+    [JsonIgnore] public BonusLine[] Lines => new[] { miniLine, grandLine, majorLine };
+    [JsonIgnore] public int PlayedSpins => totalSpins - spinsRemaining;
+    [JsonIgnore] public double CoinWin => Lines.Where(l => l?.coinValues != null).Sum(l => l.coinValues.Sum());
+    /// <summary>
+    /// Spins added by the +1 spin symbols that landed this spin (each at least 1). spinsWonInRound isn't used for this:
+    /// it keeps its count on later spins, so the +N overlay would show after every spin.
+    /// </summary>
+    [JsonIgnore] public int SpinsAddedThisSpin =>
+        currentBonusReel?.Spots.Where(s => s is { IsFreeSpin: true }).Sum(s => Math.Max(s.spinsAdded, 1)) ?? 0;
+}
+
+[Serializable]
+public class BonusLine
+{
+    public string color { get; set; }
+    public string name { get; set; }
+    public int collectedSpots { get; set; }
+    public List<double> coinValues { get; set; } // one per collected spot, bottom to top
+    public bool jackpotWon { get; set; }
+    public double jackpotAmount { get; set; }
+    public List<double> multipliers { get; set; }
+    public double lineMultiplier { get; set; }
+    public double lineTotalWin { get; set; }
+}
+
+/// <summary>What landed on each of the 3 bonus reels this spin.</summary>
+[Serializable]
+public class BonusReel
+{
+    public BonusSpot spot0_green { get; set; }
+    public BonusSpot spot1_yellow { get; set; }
+    public BonusSpot spot2_red { get; set; }
+
+    [JsonIgnore] public BonusSpot[] Spots => new[] { spot0_green, spot1_yellow, spot2_red };
+}
+
+[Serializable]
+public class BonusSpot
+{
+    internal const string CoinType = "COIN";
+    internal const string FreeSpinType = "FREE_SPIN";
+
+    public int symbolId { get; set; }
+    public string symbolName { get; set; }
+    public bool landed { get; set; }
+    public string type { get; set; } // "BLANK", "COIN", "FREE_SPIN"
+    public double valueCash { get; set; }
+    public int spinsAdded { get; set; }
+
+    [JsonIgnore] public bool IsCoin => landed && type == CoinType;
+    [JsonIgnore] public bool IsFreeSpin => landed && type == FreeSpinType;
 }

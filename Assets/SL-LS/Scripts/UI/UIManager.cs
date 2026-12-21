@@ -5,6 +5,7 @@ using DG.Tweening;
 using System.Collections;
 using System.Text;
 using System.Collections.Generic;
+using Spine.Unity;
 
 public class UIManager : MonoBehaviour
 {
@@ -12,7 +13,6 @@ public class UIManager : MonoBehaviour
     [SerializeField] private SlotManager slotManager;
     [SerializeField] private SocketIOManager socketManager;
     [SerializeField] private AudioController audioController;
-    [SerializeField] private BonusWheelManager bonusWheelManager;
     [SerializeField] private JSFunctCalls jsFunctCalls;
     [SerializeField] private SymbolInfoCard symbolInfoCard;
 
@@ -50,37 +50,30 @@ public class UIManager : MonoBehaviour
 
     [Header("Universal Win Popup")]
     [SerializeField] private GameObject universalWinPopup;
-    [SerializeField] private GameObject sideStars;
-    [SerializeField] private GameObject winTitleImageGameObject;
-    [SerializeField] private Image winTitleImage;
     [SerializeField] private TMP_Text uwpWinAmountText;
     [SerializeField] private Button uwpTakeButton;
     [Header("Universal Win Popup - Portrait")]
     [SerializeField] private GameObject universalWinPopupPortrait;
-    [SerializeField] private GameObject sideStarsPortrait;
-    [SerializeField] private GameObject winTitleImageGameObjectPortrait;
-    [SerializeField] private Image winTitleImagePortrait;
     [SerializeField] private TMP_Text uwpWinAmountTextPortrait;
     [SerializeField] private Button uwpTakeButtonPortrait;
 
-    [Header("Universal Win Popup - Win Title Art")]
-    [SerializeField] private Sprite bigWinTitleSprite;
-    [SerializeField] private Sprite hugeWinTitleSprite;
-    [SerializeField] private Sprite megaWinTitleSprite;
+    [Header("Universal Win Popup - Spine")]
+    [Tooltip("'Big win' skeleton: plays for Big Win.")]
+    [SerializeField] private SkeletonGraphic bigWinSpine;
+    [Tooltip("'Mega Win' skeleton: plays for Huge Win and Mega Win.")]
+    [SerializeField] private SkeletonGraphic megaWinSpine;
+    [SerializeField] private SkeletonGraphic bigWinSpinePortrait;
+    [SerializeField] private SkeletonGraphic megaWinSpinePortrait;
 
     [Header("Universal Win Popup - Tuning")]
     [SerializeField] private double bigWinMultiplier = 7;
     [SerializeField] private double hugeWinMultiplier = 15;
     [SerializeField] private double megaWinMultiplier = 30;
     [SerializeField] private float uwpFadeDuration = 0.5f;
-    [SerializeField] private float uwpPulseScale = 1.1f;
-    [SerializeField] private float uwpPulseDuration = 0.6f;
     [SerializeField] private float uwpWinCountDuration = 1.5f;
     [SerializeField] private float uwpAutoSpinAutoCloseDelay = 3f;
-
-    [Header("Shared Start Button (free spins)")]
-    [SerializeField] private Button WheelStartButton;
-    [SerializeField] private Button WheelStartButtonPortrait;
+    [Tooltip("Without autoplay, the win popup takes the win by itself this long after TAKE becomes pressable.")]
+    [SerializeField] private float uwpAutoTakeDelay = 4f;
 
     [Header("Spin Button")]
     [SerializeField] internal Button spinButton;
@@ -278,7 +271,14 @@ public class UIManager : MonoBehaviour
 
     private Coroutine bgAnimationRoutine;
 
+    private const string WinSpineIn = "in";
+    private const string WinSpineLoop = "loop";
+    private const string WinSpineOut = "out";
+
     private System.Action universalWinPopupCallback;
+    private System.Action _takeAction; // set while the bottom TAKE belongs to the bonus end, not the win popup
+    private SkeletonGraphic activeWinSpine;
+    private SkeletonGraphic activeWinSpinePortrait;
     private Coroutine uwpAutoCloseCoroutine;
     private readonly List<Tween> uwpTweens = new List<Tween>();
 
@@ -445,12 +445,6 @@ public class UIManager : MonoBehaviour
         if (uwpTakeButton) uwpTakeButton.onClick.AddListener(OnUniversalWinTakeButtonClicked);
         if (uwpTakeButtonPortrait) uwpTakeButtonPortrait.onClick.AddListener(OnUniversalWinTakeButtonClicked);
 
-        // Shared by the bonus wheel and the free-spin-trigger flow — same physical button in
-        // the scene. A single listener here dispatches to whichever flow is currently active.
-        if (WheelStartButton) WheelStartButton.onClick.AddListener(OnSharedStartButtonClicked);
-        if (WheelStartButtonPortrait) WheelStartButtonPortrait.onClick.AddListener(OnSharedStartButtonClicked);
-        SetButtonActive(WheelStartButton, WheelStartButtonPortrait, false);
-
         if (normalSpeedButton) normalSpeedButton.onClick.AddListener(() => { SetSpeedMode(SlotManager.SpinSpeed.Turbo); });
         if (turboSpeedButton) turboSpeedButton.onClick.AddListener(() => { SetSpeedMode(SlotManager.SpinSpeed.QuickSpin); });
         if (quickSpeedButton) quickSpeedButton.onClick.AddListener(() => { SetSpeedMode(SlotManager.SpinSpeed.Normal); });
@@ -599,9 +593,8 @@ public class UIManager : MonoBehaviour
         audioController.PlayUIButton(false);
         slotManager.RequestInstantStop();
 
-        // During a free-spin round, stop only fast-forwards the current reel — autoplay
-        // (if on) keeps running and resumes normally once free spins end.
-        if (slotManager._isAutoSpin && !slotManager.isInFreeSpins)
+        // In the bonus STOP only fast-forwards the reels; autoplay keeps going after it.
+        if (slotManager._isAutoSpin && !slotManager.IsInBonus)
         {
             slotManager.StopAutoSpin();
             AutoSpinButtonAnimation(false);
@@ -609,6 +602,26 @@ public class UIManager : MonoBehaviour
         }
 
         ShowReelSpinningButton(false);
+    }
+
+    // STOP stays on screen for the whole bonus, as in the clip; it can only be pressed while the reels spin.
+    internal void SetBonusStopButton(bool interactable) => ShowReelSpinningButton(interactable);
+
+    // The bottom TAKE at the end of the bonus. It replaces SPIN/STOP until HideTakeButton.
+    internal void ShowTakeButton(System.Action onTake)
+    {
+        _takeAction = onTake;
+        SetButtonActive(stopButton, stopButtonPortrait, false);
+        SetButtonActive(spinButton, spinButtonPortrait, false);
+        SetButtonActive(uwpTakeButton, uwpTakeButtonPortrait, true);
+        SetButtonInteractable(uwpTakeButton, uwpTakeButtonPortrait, true);
+    }
+
+    internal void HideTakeButton()
+    {
+        _takeAction = null;
+        SetButtonActive(uwpTakeButton, uwpTakeButtonPortrait, false);
+        HideStopButtonAfterReelsStopped(); // disabled SPIN until SetSpinButtonReady
     }
 
     internal void OnStopSpinButtonTrigger()
@@ -732,7 +745,7 @@ public class UIManager : MonoBehaviour
     {
         if (socketManager.initialData == null) return;
 
-        double totalPay = socketManager.initialData.bets[betCounter] * socketManager.initialData.lines.Count;
+        double totalPay = socketManager.initialData.bets[betCounter] * socketManager.initialData.totalLines;
         currentTotalBet = totalPay;
 
         SetTMPText(betAmountText, betAmountTextPortrait, FormatAmount(totalPay));
@@ -974,11 +987,11 @@ public class UIManager : MonoBehaviour
 
         if (totalLineCountText != null)
         {
-            totalLineCountText.text = socketManager.initialData.lines.Count.ToString();
+            totalLineCountText.text = socketManager.initialData.totalLines.ToString();
         }
         if (totalLineCountText_Portrait != null)
         {
-            totalLineCountText_Portrait.text = socketManager.initialData.lines.Count.ToString();
+            totalLineCountText_Portrait.text = socketManager.initialData.totalLines.ToString();
         }
 
         TMP_Text[] symbolTexts =
@@ -1033,78 +1046,6 @@ public class UIManager : MonoBehaviour
     {
         if (guidePanel == null) return;
         guidePanel.SetActive(false);
-    }
-
-    #endregion
-
-    #region Shared Start Button (bonus wheel + free-spin trigger — same physical button)
-
-    internal void ShowStartButton(bool interactable)
-    {
-        SetButtonActive(WheelStartButton, WheelStartButtonPortrait, true);
-        SetButtonInteractable(WheelStartButton, WheelStartButtonPortrait, interactable);
-    }
-
-    internal void HideStartButton()
-    {
-        SetButtonActive(WheelStartButton, WheelStartButtonPortrait, false);
-    }
-
-    internal void SetStartButtonInteractable(bool interactable)
-    {
-        SetButtonInteractable(WheelStartButton, WheelStartButtonPortrait, interactable);
-    }
-
-    // Click sound only — BonusWheelManager.WaitForStart listens to this button itself
-    // (bonus wheel and free games start).
-    private void OnSharedStartButtonClicked()
-    {
-        audioController.PlayUIButton(false);
-    }
-
-    #endregion
-
-    #region Free Spins Flow
-
-    // The universal-win TAKE button on its own, for the free-games / fishing total-win popup. onTake fires once, on tap.
-    internal void ShowTakeButton(System.Action onTake)
-    {
-        universalWinPopupCallback = onTake;
-        SetButtonActive(uwpTakeButton, uwpTakeButtonPortrait, true);
-        SetButtonInteractable(uwpTakeButton, uwpTakeButtonPortrait, true);
-    }
-
-    internal void HideTakeButton()
-    {
-        universalWinPopupCallback = null;
-        SetButtonActive(uwpTakeButton, uwpTakeButtonPortrait, false);
-    }
-
-    // Shown, disabled, in the gap between every chained free spin (manual or autoplay) —
-    // a visual placeholder only, the next free spin starts itself automatically.
-    internal void ShowFreeSpinBetweenSpinsPlaceholder()
-    {
-        if (slotManager != null && slotManager.IsTurboOn)
-        {
-            // Turbo/quick spin: that gap is too short to be worth swapping the Start button
-            // in and out for — it just reads as a flicker. Keep the same disabled spinButton
-            // used during a turbo spin itself, so nothing visibly changes across the gap.
-            ShowReelSpinningButton(false);
-            return;
-        }
-
-        SetButtonActive(stopButton, stopButtonPortrait, false);
-        SetButtonActive(spinButton, spinButtonPortrait, false);
-        ShowStartButton(false);
-    }
-
-    internal void HideFreeSpinBetweenSpinsPlaceholder()
-    {
-        // Idempotent no-op unless the placeholder was actually showing.
-        HideStartButton();
-        // Each new free spin's stop button must be clickable — nothing else resets this
-        // during free-spin chaining (SetSpinButtonReady() isn't called between free spins).
-        ShowReelSpinningButton(true);
     }
 
     #endregion
@@ -1332,12 +1273,12 @@ public class UIManager : MonoBehaviour
         if (currentBalance < currentTotalBet) LowBalPopup();
     }
 
-    internal void UpdateWin(double winAmount, bool doAnimate = false)
+    internal void UpdateWin(double winAmount, bool doAnimate = false, float duration = 1.5f)
     {
-        UpdateWinDisplay(winAmount, doAnimate);
+        UpdateWinDisplay(winAmount, doAnimate, duration);
     }
 
-    private void UpdateWinDisplay(double winAmount, bool doAnimate = false)
+    private void UpdateWinDisplay(double winAmount, bool doAnimate, float duration)
     {
         if (winTween != null) winTween.Kill();
 
@@ -1349,7 +1290,7 @@ public class UIManager : MonoBehaviour
                 displayAmount = val;
                 _currentWinDisplayAmount = val;
                 SetTMPText(winAmountText, winAmountTextPortrait, val.ToString("F2"));
-            }, winAmount, 1.5f);
+            }, winAmount, duration);
         }
         else
         {
@@ -1464,9 +1405,9 @@ public class UIManager : MonoBehaviour
         return null;
     }
 
-    // Fades the popup in, pulses the side stars/win title out of phase, counts the win amount up
+    // Fades the popup in, plays the tier's win skeleton (in -> loop), counts the win amount up
     // (via the sprite-asset TMP text), and only closes on Take — plus, during autoplay, 3s after
-    // Take becomes interactable. onClosed fires exactly once, whenever the popup actually closes.
+    // Take becomes interactable. onClosed fires exactly once, after the skeleton's "out".
     internal void ShowUniversalWinPopup(WinPopupType type, double winAmount, bool autoCloseAfterTake, System.Action onClosed = null)
     {
         if (universalWinPopup == null && universalWinPopupPortrait == null)
@@ -1478,10 +1419,6 @@ public class UIManager : MonoBehaviour
         universalWinPopupCallback = onClosed;
         KillUwpTweens();
 
-        Sprite titleSprite = GetWinTitleSprite(type);
-        if (winTitleImage) winTitleImage.sprite = titleSprite;
-        if (winTitleImagePortrait) winTitleImagePortrait.sprite = titleSprite;
-
         SetButtonActive(uwpTakeButton, uwpTakeButtonPortrait, true);
         SetButtonInteractable(uwpTakeButton, uwpTakeButtonPortrait, false);
 
@@ -1490,21 +1427,31 @@ public class UIManager : MonoBehaviour
         FadeInUwp(universalWinPopup);
         FadeInUwp(universalWinPopupPortrait);
 
-        StartUwpPulse(sideStars, winTitleImageGameObject);
-        StartUwpPulse(sideStarsPortrait, winTitleImageGameObjectPortrait);
+        // After OpenPopup: the skeletons only initialise once their parent is active.
+        bool isBig = type == WinPopupType.BigWin; // Huge reuses the Mega skeleton: only two exist
+        activeWinSpine = PlayWinSpineIn(isBig ? bigWinSpine : megaWinSpine, isBig ? megaWinSpine : bigWinSpine);
+        activeWinSpinePortrait = PlayWinSpineIn(isBig ? bigWinSpinePortrait : megaWinSpinePortrait, isBig ? megaWinSpinePortrait : bigWinSpinePortrait);
 
         AnimateUwpWinCount(winAmount, autoCloseAfterTake);
     }
 
-    private Sprite GetWinTitleSprite(WinPopupType type)
+    private static SkeletonGraphic PlayWinSpineIn(SkeletonGraphic show, SkeletonGraphic hide)
     {
-        switch (type)
-        {
-            case WinPopupType.BigWin: return bigWinTitleSprite;
-            case WinPopupType.HugeWin: return hugeWinTitleSprite;
-            case WinPopupType.MegaWin: return megaWinTitleSprite;
-            default: return null;
-        }
+        if (hide) hide.gameObject.SetActive(false);
+        if (!show) return null;
+
+        show.gameObject.SetActive(true);
+        if (!show.IsValid) show.Initialize(false);
+        show.AnimationState.SetAnimation(0, WinSpineIn, false);
+        show.AnimationState.AddAnimation(0, WinSpineLoop, true, 0f);
+        return show;
+    }
+
+    // Returns the out duration so the caller can wait it; 0 when there's no skeleton.
+    private static float PlayWinSpineOut(SkeletonGraphic spine)
+    {
+        if (!spine || !spine.IsValid) return 0f;
+        return spine.AnimationState.SetAnimation(0, WinSpineOut, false).Animation.Duration;
     }
 
     private void FadeInUwp(GameObject popup)
@@ -1515,26 +1462,6 @@ public class UIManager : MonoBehaviour
         cg.DOKill();
         cg.alpha = 0f;
         uwpTweens.Add(cg.DOFade(1f, uwpFadeDuration));
-    }
-
-    // sideStars loops 1 -> uwpPulseScale -> 1 while winTitle loops the opposite phase
-    // (uwpPulseScale -> 1 -> uwpPulseScale) at the same duration/start time, so they're
-    // always scaled oppositely to each other.
-    private void StartUwpPulse(GameObject star, GameObject winTitle)
-    {
-        if (star)
-        {
-            star.transform.DOKill();
-            star.transform.localScale = Vector3.one;
-            uwpTweens.Add(star.transform.DOScale(uwpPulseScale, uwpPulseDuration).SetEase(Ease.InOutSine).SetLoops(-1, LoopType.Yoyo));
-        }
-
-        if (winTitle)
-        {
-            winTitle.transform.DOKill();
-            winTitle.transform.localScale = Vector3.one * uwpPulseScale;
-            uwpTweens.Add(winTitle.transform.DOScale(1f, uwpPulseDuration).SetEase(Ease.InOutSine).SetLoops(-1, LoopType.Yoyo));
-        }
     }
 
     private void AnimateUwpWinCount(double winAmount, bool autoCloseAfterTake)
@@ -1550,11 +1477,9 @@ public class UIManager : MonoBehaviour
                 SetUwpWinAmountText(winAmount, formatStr);
                 SetButtonInteractable(uwpTakeButton, uwpTakeButtonPortrait, true);
 
-                if (autoCloseAfterTake)
-                {
-                    if (uwpAutoCloseCoroutine != null) StopCoroutine(uwpAutoCloseCoroutine);
-                    uwpAutoCloseCoroutine = StartCoroutine(AutoCloseUniversalWinPopupAfterDelay());
-                }
+                if (uwpAutoCloseCoroutine != null) StopCoroutine(uwpAutoCloseCoroutine);
+                uwpAutoCloseCoroutine = StartCoroutine(AutoCloseUniversalWinPopupAfterDelay(
+                    autoCloseAfterTake ? uwpAutoSpinAutoCloseDelay : uwpAutoTakeDelay));
             });
         uwpTweens.Add(countTween);
     }
@@ -1575,9 +1500,9 @@ public class UIManager : MonoBehaviour
         return str.Length - dotIndex - 1;
     }
 
-    private IEnumerator AutoCloseUniversalWinPopupAfterDelay()
+    private IEnumerator AutoCloseUniversalWinPopupAfterDelay(float delay)
     {
-        yield return new WaitForSeconds(uwpAutoSpinAutoCloseDelay);
+        yield return new WaitForSeconds(delay);
         uwpAutoCloseCoroutine = null;
         CloseUniversalWinPopup();
     }
@@ -1585,6 +1510,11 @@ public class UIManager : MonoBehaviour
     private void OnUniversalWinTakeButtonClicked()
     {
         audioController.PlayUIButton(false);
+        if (_takeAction != null)
+        {
+            _takeAction();
+            return;
+        }
         CloseUniversalWinPopup();
     }
 
@@ -1599,9 +1529,21 @@ public class UIManager : MonoBehaviour
         }
 
         SetButtonActive(uwpTakeButton, uwpTakeButtonPortrait, false);
+        StartCoroutine(CloseUniversalWinPopupRoutine());
+    }
 
+    // As in the reference clip, the amount clears as the skeleton plays "out"; the popup closes after it.
+    private IEnumerator CloseUniversalWinPopupRoutine()
+    {
         var callback = universalWinPopupCallback;
         universalWinPopupCallback = null;
+
+        if (uwpWinAmountText) uwpWinAmountText.text = "";
+        if (uwpWinAmountTextPortrait) uwpWinAmountTextPortrait.text = "";
+
+        float outDuration = Mathf.Max(PlayWinSpineOut(activeWinSpine), PlayWinSpineOut(activeWinSpinePortrait));
+        activeWinSpine = activeWinSpinePortrait = null;
+        if (outDuration > 0f) yield return new WaitForSeconds(outDuration);
 
         ClosePopup(universalWinPopup, universalWinPopupPortrait);
         callback?.Invoke();
@@ -1614,11 +1556,6 @@ public class UIManager : MonoBehaviour
             if (uwpTweens[i] != null && uwpTweens[i].IsActive()) uwpTweens[i].Kill();
         }
         uwpTweens.Clear();
-
-        if (sideStars) sideStars.transform.DOKill();
-        if (winTitleImageGameObject) winTitleImageGameObject.transform.DOKill();
-        if (sideStarsPortrait) sideStarsPortrait.transform.DOKill();
-        if (winTitleImageGameObjectPortrait) winTitleImageGameObjectPortrait.transform.DOKill();
     }
 
     private CanvasGroup GetOrAddCanvasGroup(GameObject go)
@@ -1681,15 +1618,14 @@ public class UIManager : MonoBehaviour
     internal void InitialiseUIData(Root root)
     {
         currentBalance = root.player.balance;
-        currentTotalBet = root.gameData.bets[betCounter] * root.gameData.lines.Count;
+        currentTotalBet = root.gameData.bets[betCounter] * root.gameData.totalLines;
 
         UpdateBalance(root.player.balance);
         UpdateWin(0.00);
         UpdateBetDisplay();
 
-        bonusWheelManager.InitializeSliceValues(root.features?.prizeWheel?.slices);
         //StartBGAnimation();
-        UpdateJackpotDisplay(root.jackpotData.values);
+        if (root.jackpotData?.values != null) UpdateJackpotDisplay(root.jackpotData.values);
     }
 
     internal void SetBetButtonsInteractable(bool interactable)

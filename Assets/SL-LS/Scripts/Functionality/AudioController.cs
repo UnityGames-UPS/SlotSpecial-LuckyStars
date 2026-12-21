@@ -21,24 +21,9 @@ internal class AudioController : MonoBehaviour
     [SerializeField] private AudioClip autoplayOpen;    // hold for auto.mp3
     [SerializeField] private AudioClip autoplaySelect;  // hold for auto numbers select.mp3
 
-    [Header("Win Line Sounds")]
-    [SerializeField] private AudioClip paylineHighlight;  // paylines in slot.mp3 — plays as each line is cycled through
-
     [Header("Wins")]
     [SerializeField] private AudioClip normalWin; // normal win small wins.mp3
     [SerializeField] private AudioClip totalWin;  // total win.mp3
-
-    [Header("Bonus Wheel")]
-    [SerializeField] private AudioClip bonusIcon;     // bonus icon .mp3 — a reel stops with the bonus-wheel symbol on it
-    [SerializeField] private AudioClip bonusTrigger;  // bonus scatter hit.mp3 — bonus symbols animate before the wheel
-    [SerializeField] private AudioClip wheelAppear;   // spinnnng bonus wheel on screen.mp3
-    [SerializeField] private AudioClip touchToSpin;   // touch to spin text.mp3
-    [SerializeField] private AudioClip wheelSpinning; // wheel spining.mp3
-    [SerializeField] private AudioClip wheelStop;     // wheel spin stop.mp3
-
-    [Header("Fishing Bonus")]
-    [SerializeField] private AudioClip fishingBonusWon; // you won fishing bonus.mp3
-    [SerializeField] private AudioClip fishCaught;      // fish caught.mp3
 
     private bool isGameMuted = false;
     private bool isMusicMuted = false;
@@ -139,21 +124,8 @@ internal class AudioController : MonoBehaviour
         PlaySfx(autoplaySelect);
     }
 
-    internal void PlayPaylineHighlight()
-    {
-        PlaySfx(paylineHighlight);
-    }
-
     internal void PlayNormalWin() => PlaySfx(normalWin);
     internal void PlayTotalWin() => PlaySfx(totalWin);
-    internal void PlayBonusIcon() => PlaySfx(bonusIcon);
-    internal void PlayBonusTrigger() => PlaySfx(bonusTrigger);
-    internal void PlayWheelAppear() => PlaySfx(wheelAppear);
-    internal void PlayTouchToSpin() => PlaySfx(touchToSpin);
-    internal void PlayWheelSpinning() => PlayGame(wheelSpinning, false);
-    internal void PlayWheelStop() => PlayGame(wheelStop, false); // cuts the spin clip, like reel stop
-    internal void PlayFishingBonusWon() => PlaySfx(fishingBonusWon);
-    internal void PlayFishCaught() => PlaySfx(fishCaught);
 
     // Stop-and-replace — only for the reel spin loop and its stop hit, where interrupting the
     // currently playing clip is the desired behavior (starting a new spin should cut the old one).

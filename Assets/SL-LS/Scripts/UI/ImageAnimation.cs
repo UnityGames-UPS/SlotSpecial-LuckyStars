@@ -82,6 +82,22 @@ public class ImageAnimation : MonoBehaviour
 		Invoke("AnimationProcess", delayBetweenAnimation);
 	}
 
+	// Plays intro once, then loops loopFrames until stopped, both at the intro's frame rate.
+	internal void StartAnimation(List<Sprite> intro, List<Sprite> loopFrames)
+	{
+		textureArray = intro;
+		doLoopAnimation = false;
+		StartAnimation();
+		float frameDelay = delayBetweenAnimation;
+		onAnimationComplete = () =>
+		{
+			textureArray = loopFrames;
+			doLoopAnimation = true;
+			StartAnimation();
+			delayBetweenAnimation = frameDelay; // StartAnimation scales the delay by frame count; keep the intro's rate
+		};
+	}
+
 	internal void StartReverseAnimation()
 	{
 		// Force state to NONE so this always runs even if StopAnimation wasn't called first
@@ -140,6 +156,7 @@ public class ImageAnimation : MonoBehaviour
 	internal void StopAnimation()
 	{
 		CancelInvoke("AnimationProcess");
+		onAnimationComplete = null; // a stopped intro must not jump into its loop later
 		if (textureArray != null && textureArray.Count > 0)
 			rendererDelegate.sprite = textureArray[0];
 		currentAnimationState = ImageState.NONE;

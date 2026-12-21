@@ -5,20 +5,24 @@ using System.Collections.Generic;
 using DG.Tweening;
 using System;
 using System.Collections;
-using Unity.VisualScripting;
 
 public class SlotManager : MonoBehaviour
 {
+    private const int ScatterSymbolId = 3;
+    private const int BonusFreeSpinSymbolId = 5; // +1 spin Star: free spins draw the backend's scatter (FREE_SPIN spot) as this
+
     [Header("Sprites")]
     [SerializeField] private Sprite[] _symbolSprites;
     [SerializeField] private List<SymbolFrames> symbolAnimations; // PNG sequence per symbol id
+    [Tooltip("Relative chance of each symbol id (index) on shuffled reels; 0 = never.")]
+    [SerializeField] private float[] shuffleWeights = { 4f, 1f, 1f, 1f, 1f, 0f };
 
     [Header("Slot Images")]
     [SerializeField] private List<SlotImage> _totalImages;
     [SerializeField] internal List<SlotImage> _resultImages;
-    [SerializeField] private List<ImageAnimation> reelBgs;
-    [SerializeField] private float reelBgHoldDuration = 1.5f; // extra spin time for a reel whose BG is teasing
     [SerializeField] private List<AnimSlot> winAnimationImages;
+    [Tooltip("Each win animation cell's RippleAnimation child, same [reel].slotImages[row] layout as Win Animation Images.")]
+    [SerializeField] private List<AnimSlot> rippleAnimationImages;
 
     [Header("Slots Transforms")]
     [SerializeField] private Transform[] _slotTransforms;
@@ -28,47 +32,47 @@ public class SlotManager : MonoBehaviour
     [SerializeField] private GameObject landscapeBackground;
     [SerializeField] private GameObject portraitBackground;
 
-    [Header("WinLine UI")]
-    [SerializeField] private TMP_Text winAmountBigText;
-    [SerializeField] private List<TMP_Text> lineWinTexts;
+    [Header("Bucks Pays")]
+    [Tooltip("Value label per cell, same [reel].texts[row] layout as Result Images.")]
+    [SerializeField] private List<ValueTextSlot> starValueTexts;
+    [Tooltip("Tint for the cells that didn't pay while the wins show.")]
+    [SerializeField] private Color dimmedSymbolColor = new Color(0.35f, 0.35f, 0.35f, 1f);
+    [Tooltip("How long the paying stars show before the next step (win popup / next spin).")]
+    [SerializeField] private float winDisplayDuration = 2f;
+
+    [Header("Jackpot Bonus")]
+    [Tooltip("The 3 bonus reels (BonusObjects/SlotBorder/Mask/Slot…), green, yellow, red.")]
+    [SerializeField] private Transform[] bonusSlotTransforms;
+    [Tooltip("Per bonus reel: the one visible (middle) Symbol cell the result lands on.")]
+    [SerializeField] private List<SlotImage> bonusResultImages;
+    [Tooltip("Per bonus reel: every cell, shuffled so the blur shows random symbols.")]
+    [SerializeField] private List<SlotImage> bonusTotalImages;
+    [Tooltip("Per bonus reel: the Symbol on BonusObjects/SlotBorder/Animation/Slot… that plays the star win.")]
+    [SerializeField] private List<AnimSlot> bonusWinAnimationImages;
+    [Tooltip("Per bonus reel: that Symbol's RippleAnimation.")]
+    [SerializeField] private List<AnimSlot> bonusRippleImages;
+    [SerializeField] private JackpotBonusManager jackpotBonusManager;
 
     [Header("Managers")]
     [SerializeField] private AudioController audioController;
     [SerializeField] private UIManager uiManager;
     [SerializeField] private SocketIOManager socketManager;
     [SerializeField] private OrientationChange orientationChange;
-    [SerializeField] private BonusWheelManager bonusWheelManager;
-    [SerializeField] private FreeSpinManager freeSpinManager;
-    [SerializeField] private FishingBonusManager fishingBonusManager;
-
-    [Header("Bonus Wheel Trigger")]
-    [SerializeField] private float bonusSymbolAnimDuration = 3f;
-    private const int BonusWheelSymbolId = 11;
-
-    [Header("Free Games")]
-    [SerializeField] private float freeSpinDelay = 0.8f;
-
-    // Every landed scatter of the chosen option pays during free games; -1 matches nothing.
-    private int _scatterId = -1; // from the latest BONUS reply; retrigger spins come back without optionChosen
-    private int ScatterId => isInFreeSpins ? _scatterId : -1;
-
 
     internal bool SocketConnected = false;
     internal bool _isAutoSpin = false;
-    internal bool isInFreeSpins = false;
-    internal bool isBonus = false;
     private bool _wasAutoSpinOn;
     private List<Tween> _alltweens = new List<Tween>();
     private Coroutine _autoSpinRoutine = null;
     private Coroutine _tweenRoutine;
-    private Coroutine _winLinesLoopRoutine;
     private bool _isSpinning = false;
-    internal int _numberOfSlots = 3;
+    internal bool IsInBonus { get; private set; }
     private bool _stopSpinToggle;
     private float _spinDelay = 0.3f;
     private bool _isTurboOn;
     internal bool IsTurboOn => _isTurboOn;
     private bool isTweening = false;
+    private readonly Dictionary<RectTransform, Vector2> _animCellSizes = new Dictionary<RectTransform, Vector2>(); // each win animation cell's own size
 
     internal enum SpinSpeed { Normal, Turbo, QuickSpin }
     internal SpinSpeed currentSpinSpeed = SpinSpeed.Normal;
@@ -114,29 +118,41 @@ public class SlotManager : MonoBehaviour
         }
     }
 
-    internal void shuffleSlotImages(bool midTween = false)
+    internal void shuffleSlotImages(bool midTween = false) => shuffleSlotImages(_totalImages);
+
+    private void shuffleSlotImages(List<SlotImage> images)
     {
-        foreach (var slotImg in _totalImages)
+        foreach (var slotImg in images)
         {
             for (int j = 0; j < slotImg.slotImages.Count; j++)
             {
-                int randomSprite = UnityEngine.Random.Range(0, 11); // 0 to 10 inclusive
-                // Sprite image = (j % 2 == 0)
-                //     ? _symbolSprites[randomSprite] // random symbol
-                //     : _symbolSprites[0]; // blank
-
-                Sprite image = _symbolSprites[randomSprite];
-                slotImg.slotImages[j].sprite = image;
+                int symbolId = PickWeighted(shuffleWeights, UnityEngine.Random.value);
+                if (symbolId >= _symbolSprites.Length) symbolId = 0;
+                slotImg.slotImages[j].sprite = _symbolSprites[symbolId];
                 slotImg.slotImages[j].preserveAspect = true;
-                SetSymbolSize(slotImg.slotImages[j], randomSprite);
-
-                // if(j == 6 && randomSprite == 2)
-                // {
-                //     slotImg.slotImages[j].sprite = _symbolSprites[8];
-                //     SetSymbolSize(slotImg.slotImages[j], 8);
-                // }
+                SetSymbolSize(slotImg.slotImages[j], symbolId);
             }
         }
+    }
+
+    /// <summary>
+    /// Index picked with probability weights[i] / sum of weights for roll01 in [0, 1]; weights of 0 or less are never picked.
+    /// </summary>
+    public static int PickWeighted(IReadOnlyList<float> weights, float roll01)
+    {
+        float total = 0f;
+        foreach (float weight in weights) total += Math.Max(weight, 0f);
+
+        float target = roll01 * total;
+        int last = 0;
+        for (int i = 0; i < weights.Count; i++)
+        {
+            if (weights[i] <= 0f) continue;
+            last = i;
+            if (target < weights[i]) return i;
+            target -= weights[i];
+        }
+        return last; // roll01 == 1: Random.value can return exactly 1
     }
 
     #endregion
@@ -253,59 +269,77 @@ public class SlotManager : MonoBehaviour
     private IEnumerator TweenRoutine()
     {
         _isSpinning = true;
-        isBonus = false;
 
-        StopWinLinesLoop();
-
-        // Free spins are pre-paid and the WIN bar keeps the running total.
-        if (!isInFreeSpins)
+        if (uiManager.currentBalance < uiManager.currentTotalBet)
         {
-            if (uiManager.currentBalance < uiManager.currentTotalBet)
-            {
-                StopAutoSpin();
-                _isSpinning = false;
-                yield return new WaitForSeconds(0.2f);
-                uiManager.LowBalPopup();
-                // OnSpinButtonPressed disabled spin/bet controls before this spin was rejected;
-                // restore them so the player can lower the bet and spin again.
-                uiManager.SetSpinButtonReady();
-                uiManager.SetBetButtonsInteractable(true);
-                yield break;
-            }
-
-            uiManager.UpdateBalance(uiManager.currentBalance - uiManager.currentTotalBet);
-            uiManager.currentBalance = uiManager.currentBalance - uiManager.currentTotalBet;
-            uiManager.UpdateWin(0.00);
+            StopAutoSpin();
+            _isSpinning = false;
+            yield return new WaitForSeconds(0.2f);
+            uiManager.LowBalPopup();
+            // OnSpinButtonPressed disabled spin/bet controls before this spin was rejected;
+            // restore them so the player can lower the bet and spin again.
+            uiManager.SetSpinButtonReady();
+            uiManager.SetBetButtonsInteractable(true);
+            yield break;
         }
+
+        uiManager.UpdateBalance(uiManager.currentBalance - uiManager.currentTotalBet);
+        uiManager.currentBalance = uiManager.currentBalance - uiManager.currentTotalBet;
+        uiManager.UpdateWin(0.00);
         yield return null;
 
         ResetOverlays();
 
-        //if (_audioController) _audioController.PlayWLAudio("spin");
+        yield return SpinReelsRoutine(_slotTransforms, _resultImages);
 
-        _isSpinning = true;
+        // Reels have fully stopped — nothing left to instant-stop, so the stop button goes away
+        // right here rather than staying visible through the win display.
+        uiManager.HideStopButtonAfterReelsStopped();
+
+        Payload payload = socketManager.resultData.payload;
+        if (payload.winAmount > 0 || payload.isJackpotBonusTriggered)
+        {
+            yield return ShowWinsRoutine(payload);
+        }
+
+        // The trigger spin's own win shows first, then the bonus; _isSpinning stays true so autoplay waits.
+        if (payload.isJackpotBonusTriggered)
+        {
+            yield return JackpotBonusRoutine(payload.jackpotBonus);
+        }
+
+        uiManager.currentBalance = socketManager.resultData.player.balance;
+
+        _isSpinning = false;
+        uiManager.SetSpinButtonReady();
+    }
+
+    // Spins the given reels, asks the backend for the result and lands it on results: matrix[row][reel].
+    // Shared by the base game and the bonus: both reel sets have the same cell geometry.
+    private IEnumerator SpinReelsRoutine(Transform[] reels, List<SlotImage> results)
+    {
         isTweening = true;
 
-        for (int i = 0; i < _numberOfSlots; i++)
+        for (int i = 0; i < reels.Length; i++)
         {
-            InitializeTweening(_slotTransforms[i]);
+            InitializeTweening(reels[i]);
         }
         audioController.PlayReelSpinning(true);
 
         socketManager.AccumulateResult(uiManager.betCounter);
         yield return new WaitUntil(() => socketManager.isResultdone);
-        if (isInFreeSpins) freeSpinManager.UpdateCounter(socketManager.resultData.payload.freeGames);
 
-        // // Load result matrix into result images
-        for (int j = 0; j < socketManager.resultData.matrix.Count; j++)
+        List<List<string>> matrix = socketManager.resultData.matrix;
+        for (int j = 0; j < matrix.Count; j++)
         {
-            for (int i = 0; i < socketManager.resultData.matrix[j].Count; i++)
+            for (int i = 0; i < matrix[j].Count; i++)
             {
-                if (int.TryParse(socketManager.resultData.matrix[j][i], out int symbolId))
+                if (int.TryParse(matrix[j][i], out int symbolId))
                 {
-                    _resultImages[i].slotImages[j].sprite = _symbolSprites[symbolId];
-                    _resultImages[i].slotImages[j].preserveAspect = true;
-                    SetSymbolSize(_resultImages[i].slotImages[j], symbolId);
+                    if (IsInBonus && symbolId == ScatterSymbolId) symbolId = BonusFreeSpinSymbolId;
+                    results[i].slotImages[j].sprite = _symbolSprites[symbolId];
+                    results[i].slotImages[j].preserveAspect = true;
+                    SetSymbolSize(results[i].slotImages[j], symbolId);
                 }
             }
         }
@@ -318,30 +352,18 @@ public class SlotManager : MonoBehaviour
 
         if (!_stopSpinToggle && !isTurbo)
         {
-            for (int i = 0; i < _numberOfSlots; i++)
+            for (int i = 0; i < reels.Length; i++)
             {
                 yield return new WaitForSeconds(0.2f);
                 if (_stopSpinToggle) break;
             }
         }
 
-        for (int i = 0; i < _numberOfSlots; i++)
+        for (int i = 0; i < reels.Length; i++)
         {
-
-            // Teased reel (its BG is playing) keeps spinning a beat longer; a stop press cuts the hold short.
-            for (float t = 0f; reelBgs[i].gameObject.activeSelf && t < reelBgHoldDuration && !_stopSpinToggle; t += Time.deltaTime)
-                yield return null;
-
-            yield return StopTweening(_slotTransforms[i], i, _stopSpinToggle || isTurbo);
+            yield return StopTweening(reels[i], i, _stopSpinToggle || isTurbo);
 
             audioController.PlayReelStop();
-            if (socketManager.resultData.matrix.Exists(row => row[i] == BonusWheelSymbolId.ToString())) audioController.PlayBonusIcon();
-            reelBgs[i].gameObject.SetActive(false); // this reel has landed
-            if (i + 1 < _numberOfSlots && CountBonusSymbols(i) >= 2) // 2+ bonus symbols so far: tease the next reel
-            {
-                reelBgs[i + 1].gameObject.SetActive(true); // before StartAnimation: Invoke doesn't run on inactive objects
-                reelBgs[i + 1].StartAnimation();
-            }
             if (isTurbo && !_stopSpinToggle) yield return new WaitForSeconds(0.08f); // turbo: quick left→right stagger
         }
         isTweening = false;
@@ -349,237 +371,158 @@ public class SlotManager : MonoBehaviour
 
         yield return _alltweens[^1].WaitForCompletion();
         KillAllTweens();
-
-        // Reels have fully stopped — nothing left to instant-stop, so the stop button goes away
-        // right here rather than staying visible through any heatup/wheel-trigger animations.
-        uiManager.HideStopButtonAfterReelsStopped();
-
-        if (socketManager.resultData.payload.prizeWheelTriggered)
-        {
-            isBonus = true;
-            yield return PlayBonusSymbolAnimation();
-            bonusWheelManager.InitializeSliceValues(socketManager.resultData.payload.prizeWheelSlices);
-            yield return bonusWheelManager.PlayBonusWheel(socketManager.resultData.payload.prizeWheelResult, isInFreeSpins);
-
-            PrizeWheelResult wheel = socketManager.resultData.payload.prizeWheelResult;
-            if (wheel.type == "fishing_bonus") yield return fishingBonusManager.Play(wheel.winCash, isInFreeSpins);
-        }
-
-        // Big/Huge/Mega win popup is shown before the win-line loop, which then plays once it's
-        // closed (Take, or the 3s autoplay auto-close after Take becomes interactable).
-        // if (!isBonus)
-        // {
-        //     var popupType = uiManager.GetWinPopupType(socketManager.resultData.payload.winAmount);
-        //     if (popupType.HasValue)
-        //     {
-        //         bool popupClosed = false;
-        //         uiManager.ShowUniversalWinPopup(popupType.Value, socketManager.resultData.payload.winAmount, _isAutoSpin, () => popupClosed = true);
-        //         yield return new WaitUntil(() => popupClosed);
-        //     }
-        //     else if (socketManager.resultData.payload.winAmount > 0)
-        //     {
-        //         audioController.PlayNormalSmallWin();
-        //     }
-        // }
-
-        Payload payload = socketManager.resultData.payload;
-        if (payload.lineWins.Count > 0 || FindSymbols(ScatterId).Count > 0)
-        {
-            yield return ShowWinLineAnimation(payload.lineWins, payload.winAmount, oneShot: isInFreeSpins);
-        }
-
-        // Free spins hold the balance at its pre-free-games value; PlayExit's TOTAL WIN credits the lot.
-        if (!isInFreeSpins) uiManager.currentBalance = socketManager.resultData.player.balance;
-
-        if (isInFreeSpins)
-        {
-            uiManager.ShowFreeSpinBetweenSpinsPlaceholder();
-            yield break; // PlayFreeGames chains the next free spin
-        }
-
-        // After this spin's own wins: free spins overwrite resultData. _isSpinning stays true throughout so autospin waits.
-        if (payload.pendingFreeGamesChoice)
-        {
-            yield return PlayFreeGames(payload.freeGamesOptions);
-        }
-
-        _isSpinning = false;
-        uiManager.SetSpinButtonReady();
-    }
-
-    // Pick → BONUS choice → transition → START → chained free spins → total win → back to base.
-    private IEnumerator PlayFreeGames(List<FreeGameOption> options)
-    {
-        yield return ChooseFreeGames(options);
-
-        isInFreeSpins = true;
-        FreeGamesResult freeGames = socketManager.resultData.payload.freeGames;
-        while (freeGames.spinsRemaining > 0)
-        {
-            uiManager.HideFreeSpinBetweenSpinsPlaceholder(); // stop button for this spin
-            yield return TweenRoutine();
-            Payload payload = socketManager.resultData.payload;
-            if (payload.pendingFreeGamesChoice) yield return ChooseFreeGames(payload.freeGamesOptions); // retrigger: pick again
-            else if (payload.freeGames.spinsRemaining > 0) yield return new WaitForSeconds(freeSpinDelay);
-            freeGames = socketManager.resultData.payload.freeGames; // after a pick, this is the BONUS reply with the new count
-        }
-        isInFreeSpins = false;
-
-        uiManager.HideStartButton();
-        // The last free spin comes back without optionChosen; ChosenIndex is the same index we sent as choiceIndex.
-        yield return freeSpinManager.PlayExit(freeGames.totalWinCash, freeSpinManager.ChosenIndex);
-        uiManager.currentBalance = socketManager.resultData.player.balance; // resync with the server after the credit
-    }
-
-    // Pick → BONUS reply → curtain → START. Runs on the trigger and again on every retrigger.
-    private IEnumerator ChooseFreeGames(List<FreeGameOption> options)
-    {
-        StopWinLinesLoop();
-        PlaySymbolAnimations(BonusWheelSymbolId); // glow stays behind the intro until the next free spin's ResetOverlays
-
-        yield return freeSpinManager.PlayPick(options, uiManager.currentTotalBet);
-        socketManager.SendFreeGamesChoice(freeSpinManager.ChosenIndex);
-        yield return new WaitUntil(() => socketManager.isResultdone);
-
-        FreeGamesResult freeGames = socketManager.resultData.payload.freeGames;
-        _scatterId = freeGames.optionChosen.scatterSymbolId;
-        if (!isInFreeSpins) uiManager.UpdateWin(0); // a retrigger keeps the running total
-        yield return freeSpinManager.PlayEnter(freeGames);
-        if (!_isAutoSpin) yield return bonusWheelManager.WaitForStart();
     }
     #endregion
 
-    #region Win Line Animation
+    #region Jackpot Bonus
 
-    private IEnumerator ShowWinLineAnimation(List<LineWin> winLines, double winAmount, bool oneShot = false)
+    // Free games, timed against Graphics/SS/FreeSpins.mov. Each bonus spin's result carries the
+    // next bonus state; jackpotBonusManager plays the screens, this owns the spins.
+    private IEnumerator JackpotBonusRoutine(JackpotBonusResult bonus)
     {
-        audioController.PlayNormalWin();
-        uiManager.UpdateWin(isInFreeSpins ? socketManager.resultData.payload.freeGames.totalWinCash : winAmount, true);
-        if (!isInFreeSpins) uiManager.UpdateBalance(uiManager.currentBalance + winAmount, true);
-
-        if (_isAutoSpin || oneShot)
+        if (bonus == null)
         {
-            // Autospin: flash every winning line together once, then normally let
-            // the next spin proceed — unless autoplay gets stopped while that's showing, in
-            // which case switch to the manual-style per-line loop instead of silently ending.
-            yield return ShowCombinedWinLinesHighlight(winLines);
-
-            if (!oneShot && !_isAutoSpin)
-            {
-                _winLinesLoopRoutine = StartCoroutine(LoopWinLines(winLines));
-            }
+            Debug.LogError("[SlotManager] Jackpot bonus triggered without a jackpotBonus payload; skipping the bonus.");
+            yield break;
         }
-        else
+
+        IsInBonus = true;
+        // The trigger spin's balance already includes its own win; bonus wins are paid on COLLECT.
+        uiManager.currentBalance = socketManager.resultData.player.balance;
+        shuffleSlotImages(bonusTotalImages);
+        yield return jackpotBonusManager.Enter(bonus);
+        ResetOverlays(); // the base reels are hidden now; they come back clean after the bonus
+
+        while (bonus.spinsRemaining > 0 && !bonus.isCompleted)
         {
-            // Manual spin: keep cycling the winning lines until the player starts the next spin.
-            yield return ShowCombinedWinLinesHighlight(winLines);
-            _winLinesLoopRoutine = StartCoroutine(LoopWinLines(winLines));
+            jackpotBonusManager.OnSpinStarted(bonus);
+            ResetWinAnimations(bonusWinAnimationImages, bonusRippleImages, bonusResultImages);
+            uiManager.SetBonusStopButton(true);
+            yield return SpinReelsRoutine(bonusSlotTransforms, bonusResultImages);
+            uiManager.SetBonusStopButton(false);
+
+            JackpotBonusResult next = socketManager.resultData.payload?.jackpotBonus;
+            if (next == null)
+            {
+                Debug.LogError("[SlotManager] Bonus spin result has no jackpotBonus; ending the bonus with the last known state.");
+                break;
+            }
+            bonus = next;
+            yield return jackpotBonusManager.ShowSpinResult(bonus, PlayBonusStarWins, PlayBonusFreeSpinWins);
+        }
+
+        yield return jackpotBonusManager.Exit(bonus, socketManager.resultData.player.balance);
+        // The last spin's stars keep looping until here; clear them so the next bonus opens clean.
+        ResetWinAnimations(bonusWinAnimationImages, bonusRippleImages, bonusResultImages);
+        IsInBonus = false;
+    }
+
+    #endregion
+
+    #region Win Animation
+
+    // Timed against Graphics/SS/WinSymbolandMegaWin.mov: the other cells dim, each paying star
+    // shows its cash value, then the Big/Huge/Mega popup (if any) plays over the reels.
+    // A bonus trigger spin then animates its scatters (the trigger symbols) before the bonus starts.
+    private IEnumerator ShowWinsRoutine(Payload payload)
+    {
+        if (payload.winAmount > 0)
+        {
+            audioController.PlayNormalWin();
+            uiManager.UpdateWin(payload.winAmount, true);
+            uiManager.UpdateBalance(uiManager.currentBalance + payload.winAmount, true);
+        }
+
+        List<StarHit> stars = payload.bucksPays?.stars;
+        if (stars != null && stars.Count > 0)
+        {
+            SetAllCellsDimmed(true);
+            foreach (StarHit star in stars)
+            {
+                Image resultImage = _resultImages[star.col].slotImages[star.row];
+                SetResultImageDimmed(resultImage, false);
+                PlayWinSymbolAnimation(winAnimationImages[star.col].slotImages[star.row],
+                    GetCell(rippleAnimationImages, star.col, star.row), resultImage, star.symbolId);
+
+                TMP_Text valueText = GetStarValueText(star.col, star.row);
+                if (valueText == null) continue;
+                valueText.text = UIManager.ToSpriteString(star.valueCash);
+                valueText.gameObject.SetActive(true);
+            }
+            yield return new WaitForSeconds(winDisplayDuration);
+        }
+
+        UIManager.WinPopupType? popupType = uiManager.GetWinPopupType(payload.winAmount);
+        if (popupType.HasValue)
+        {
+            bool popupClosed = false;
+            uiManager.ShowUniversalWinPopup(popupType.Value, payload.winAmount, _isAutoSpin, () => popupClosed = true);
+            yield return new WaitUntil(() => popupClosed);
+        }
+
+        List<ScatterHit> scatters = payload.scatterWins?.scatterHits;
+        if (!payload.isJackpotBonusTriggered || scatters == null || scatters.Count == 0) yield break;
+
+        ResetOverlays(); // the star wins and their values make way for the scatters
+        SetAllCellsDimmed(true);
+        foreach (ScatterHit scatter in scatters)
+        {
+            Image resultImage = _resultImages[scatter.col].slotImages[scatter.row];
+            SetResultImageDimmed(resultImage, false);
+            PlayWinSymbolAnimation(winAnimationImages[scatter.col].slotImages[scatter.row],
+                GetCell(rippleAnimationImages, scatter.col, scatter.row), resultImage, scatter.symbolId);
+        }
+        yield return new WaitForSeconds(winDisplayDuration);
+    }
+
+    // Called by the bonus once this spin's stars have flown: each landed star plays the same win as in the base game.
+    private void PlayBonusStarWins(BonusSpot[] spots) => PlayBonusWins(spots, freeSpins: false);
+
+    // Called by the bonus as the +N spins overlay starts: each landed +1 spin plays the +1 spin Star's animation.
+    private void PlayBonusFreeSpinWins(BonusSpot[] spots) => PlayBonusWins(spots, freeSpins: true);
+
+    private void PlayBonusWins(BonusSpot[] spots, bool freeSpins)
+    {
+        for (int reel = 0; reel < spots.Length && reel < bonusWinAnimationImages.Count && reel < bonusResultImages.Count; reel++)
+        {
+            BonusSpot spot = spots[reel];
+            if (spot == null || (freeSpins ? !spot.IsFreeSpin : !spot.IsCoin)) continue;
+            PlayWinSymbolAnimation(bonusWinAnimationImages[reel].slotImages[0], GetCell(bonusRippleImages, reel, 0),
+                bonusResultImages[reel].slotImages[0], freeSpins ? BonusFreeSpinSymbolId : spot.symbolId, loop: freeSpins);
         }
     }
 
-    // Flashes every winning line together once — used both as the whole display for
-    // autospin/free-spins (normally) and as the lead-in before LoopWinLines for manual spins.
-    private IEnumerator ShowCombinedWinLinesHighlight(List<LineWin> winLines)
+    // Shows the win for one cell: the symbol plays once and holds its last frame (or loops, for the free spins' +1 spin
+    // Star), while its ripple (if the symbol has one) plays its start then loops. Skipped while the symbol has no frames yet.
+    private void PlayWinSymbolAnimation(ImageAnimation anim, ImageAnimation ripple, Image resultImage, int symbolID,
+        bool loop = false)
     {
-        ResetWinAnimations();
+        if (symbolID >= symbolAnimations.Count || symbolAnimations[symbolID].frames.Count == 0) return;
+        SymbolFrames frames = symbolAnimations[symbolID];
 
-        winAmountBigText.gameObject.SetActive(true);
-        //winAmountBigText.text = socketManager.resultData.payload.winAmount.ToString("F2");
-        winAmountBigText.text = UIManager.ToSpriteString(socketManager.resultData.payload.winAmount.ToString("F2"));
-
-        for (int j = 0; j < winLines.Count; j++)
-        {
-            foreach (var pos in winLines[j].matchedPositions)
-            {
-                // Locals keep the old naming: "col" = matrix row, "row" = reel index.
-                int col = pos.row;
-                int row = pos.col;
-                int symbolID = int.Parse(socketManager.resultData.matrix[col][row]);
-                PlayWinSymbolAnimation(row, col, symbolID);
-            }
-        }
-        PlaySymbolAnimations(ScatterId);
-
-        yield return new WaitForSeconds(3f);
-    }
-
-    // Cycles the winning lines one at a time, forever. StopWinLinesLoop() (called from
-    // TweenRoutine the moment a new spin starts) is what actually ends this.
-    private IEnumerator LoopWinLines(List<LineWin> winLines)
-    {
-        winAmountBigText.gameObject.SetActive(false);
-        // Cells (row, col) that were left highlighted/animating by the previously shown line.
-        // Cells common to the previous line and the current one are left untouched below so
-        // their winAnimationImages animation keeps playing instead of restarting.
-        var previousPositions = new HashSet<(int row, int col)>();
-        while (true)
-        {
-            for (int i = 0; i < winLines.Count; i++)
-            {
-                var currentPositions = new HashSet<(int row, int col)>();
-                foreach (var pos in winLines[i].matchedPositions)
-                {
-                    currentPositions.Add((pos.col, pos.row));
-                }
-
-                for (int j = 0; j < winAnimationImages.Count; j++)
-                {
-                    for (int k = 0; k < winAnimationImages[j].slotImages.Count; k++)
-                    {
-                        // Still part of the highlighted set from the previous line and this one
-                        // -> leave it fully alone so its animation keeps playing uninterrupted.
-                        if (previousPositions.Contains((j, k)) && currentPositions.Contains((j, k)))
-                            continue;
-
-                        winAnimationImages[j].slotImages[k].StopAnimation();
-                        SetResultImageVisible(_resultImages[j].slotImages[k], true);
-                        winAnimationImages[j].slotImages[k].gameObject.SetActive(false);
-                    }
-                }
-
-                foreach (var pos in winLines[i].matchedPositions)
-                {
-                    int col = pos.row;
-                    int row = pos.col;
-                    int symbolID = int.Parse(socketManager.resultData.matrix[col][row]);
-
-                    // Already animating for the previous line and still part of this one ->
-                    // skip restarting it, let it keep animating as-is.
-                    if (previousPositions.Contains((row, col)))
-                        continue;
-
-                    PlayWinSymbolAnimation(row, col, symbolID);
-                }
-                audioController.PlayPaylineHighlight();
-
-                foreach (var linewinText in lineWinTexts)
-                {
-                    linewinText.gameObject.SetActive(false);
-                }
-                int tempIndex = GetPerLineWinIndex(winLines[i].lineIndex);
-                //lineWinTexts[tempIndex].text = winLines[i].winInCash.ToString("F2");
-                lineWinTexts[tempIndex].text = UIManager.ToSpriteString(winLines[i].winInCash.ToString("F2"));
-                lineWinTexts[tempIndex].gameObject.SetActive(true);
-
-                previousPositions = currentPositions;
-
-                yield return new WaitForSeconds(2.4f);
-            }
-        }
-    }
-
-    // Shows the win-line animation for one slot, shared by ShowCombinedWinLinesHighlight and LoopWinLines.
-    private void PlayWinSymbolAnimation(int row, int col, int symbolID)
-    {
-        ImageAnimation anim = winAnimationImages[row].slotImages[col];
-        Image resultImage = _resultImages[row].slotImages[col];
-
-        SetAnimationSymbolSize(anim.transform, symbolID);
-        anim.textureArray = symbolAnimations[symbolID].frames;
+        SetAnimationSymbolSize((RectTransform)anim.transform, symbolID);
+        anim.textureArray = frames.frames;
         SetSymbolAnimationSpeed(anim, symbolID);
+        anim.doLoopAnimation = loop;
         anim.gameObject.SetActive(true); // before StartAnimation: Invoke doesn't run on inactive objects
         SetResultImageVisible(resultImage, false);
         anim.StartAnimation();
+
+        if (ripple == null || frames.rippleStartFrames.Count == 0 || frames.rippleLoopFrames.Count == 0) return;
+        // ImageAnimation's frame delay grows with frame count, so 0 scales the symbol's speed to give the ripple its frame rate.
+        ripple.AnimationSpeed = frames.rippleSpeed > 0f
+            ? frames.rippleSpeed
+            : anim.AnimationSpeed * frames.rippleStartFrames.Count / frames.frames.Count;
+        ripple.gameObject.SetActive(true);
+        ripple.StartAnimation(frames.rippleStartFrames, frames.rippleLoopFrames);
+    }
+
+    // Null while that list isn't wired in the scene yet.
+    private static ImageAnimation GetCell(List<AnimSlot> cells, int reel, int row)
+    {
+        if (cells == null || reel >= cells.Count) return null;
+        List<ImageAnimation> rows = cells[reel].slotImages;
+        return row < rows.Count ? rows[row] : null;
     }
 
     // Each symbol plays at its own speed, set per symbol in Symbol Animations (higher = faster).
@@ -589,62 +532,37 @@ public class SlotManager : MonoBehaviour
         anim.AnimationSpeed = speed > 0f ? speed : 5f; // 0 would stall ImageAnimation (divides by speed)
     }
 
-    // Animates every landed bonus-wheel symbol before the wheel intro takes over.
-    private IEnumerator PlayBonusSymbolAnimation()
+    // Null while the value labels aren't wired in the scene yet.
+    private TMP_Text GetStarValueText(int reel, int row)
     {
-        audioController.PlayBonusTrigger();
-        PlaySymbolAnimations(BonusWheelSymbolId);
-        yield return new WaitForSeconds(bonusSymbolAnimDuration); // they keep animating behind the wheel until the next spin's ResetOverlays
+        if (starValueTexts == null || reel >= starValueTexts.Count) return null;
+        List<TMP_Text> texts = starValueTexts[reel].texts;
+        return row < texts.Count ? texts[row] : null;
     }
 
-    private void PlaySymbolAnimations(int symbolId)
+    // Stops and hides the given win animations and their ripples and shows the symbol images again.
+    private void ResetWinAnimations(List<AnimSlot> anims, List<AnimSlot> ripples, List<SlotImage> results)
     {
-        foreach (var (row, reel) in FindSymbols(symbolId))
-            PlayWinSymbolAnimation(reel, row, symbolId);
-    }
-
-    // Cells holding this symbol id — same indexing as the result load: matrix[row][reel].
-    // Bonus-wheel symbols on reels 0..lastReel.
-    private int CountBonusSymbols(int lastReel)
-    {
-        int count = 0;
-        foreach (var (_, reel) in FindSymbols(BonusWheelSymbolId))
-            if (reel <= lastReel) count++;
-        return count;
-    }
-
-    private List<(int row, int reel)> FindSymbols(int symbolId)
-    {
-        var cells = new List<(int row, int reel)>();
-        var matrix = socketManager.resultData.matrix;
-        for (int r = 0; r < matrix.Count; r++)
-            for (int reel = 0; reel < matrix[r].Count; reel++)
-                if (int.TryParse(matrix[r][reel], out int id) && id == symbolId)
-                    cells.Add((r, reel));
-        return cells;
-    }
-
-    private void StopWinLinesLoop()
-    {
-        if (_winLinesLoopRoutine == null) return;
-
-        StopCoroutine(_winLinesLoopRoutine);
-        _winLinesLoopRoutine = null;
-        ResetWinAnimations();
-    }
-
-    // Stops and hides every win animation and shows the symbol images again.
-    private void ResetWinAnimations()
-    {
-        for (int j = 0; j < winAnimationImages.Count; j++)
+        for (int j = 0; j < anims.Count; j++)
         {
-            for (int k = 0; k < winAnimationImages[j].slotImages.Count; k++)
+            for (int k = 0; k < anims[j].slotImages.Count; k++)
             {
-                SetResultImageVisible(_resultImages[j].slotImages[k], true);
-                winAnimationImages[j].slotImages[k].StopAnimation();
-                winAnimationImages[j].slotImages[k].gameObject.SetActive(false);
+                SetResultImageVisible(results[j].slotImages[k], true);
+                ImageAnimation anim = anims[j].slotImages[k];
+                StopAndHide(anim);
+                // Back to the cell's own size: the bonus flies its stars from these cells and sizes the flier from them.
+                if (_animCellSizes.TryGetValue((RectTransform)anim.transform, out Vector2 cellSize))
+                    SetAnimationSize((RectTransform)anim.transform, cellSize);
+                ImageAnimation ripple = GetCell(ripples, j, k);
+                if (ripple != null) StopAndHide(ripple);
             }
         }
+    }
+
+    private static void StopAndHide(ImageAnimation anim)
+    {
+        anim.StopAnimation();
+        anim.gameObject.SetActive(false);
     }
 
     #endregion
@@ -723,20 +641,6 @@ public class SlotManager : MonoBehaviour
         return 0;
     }
 
-    // Row (0=top ... 3=bottom) that each payline's middle reel passes through,
-    // derived from Assets/Graphics/Asstes/Paytable/Win_lines.png (line 1 = index 1).
-    private static readonly int[] _middleColumnRowByLine = new int[]
-    {
-        -1, // unused, index 0
-        1,0,2,2,0,0,2,1,1,1
-    };
-
-    private int GetPerLineWinIndex(int lineIndex)
-    {
-        lineIndex++;
-        return _middleColumnRowByLine[lineIndex];
-    }
-
     // Visibility toggle for _resultImages that keeps the GameObject active and fades alpha
     // instead, since other code (e.g. sprite/position writes) can run on these images while hidden.
     private static void SetResultImageVisible(Image resultImage, bool visible)
@@ -746,124 +650,50 @@ public class SlotManager : MonoBehaviour
         resultImage.color = color;
     }
 
-    private void SetSymbolSize(Image slotImage, int symbolID, float time = 0f)
+    // Tints only RGB so it composes with SetResultImageVisible's alpha.
+    private void SetResultImageDimmed(Image resultImage, bool dimmed)
     {
-        switch (symbolID)
-        {
-            case 0:
-                //slotImage.transform.localScale = new Vector2(1.15f, 1.15f);
-                slotImage.transform.DOScale(1.4f, time);
-                break;
-
-            case 1:
-                //slotImage.transform.localScale = new Vector2(1.15f, 1.15f);
-                slotImage.transform.DOScale(1.5f, time);
-                break;
-
-            case 2:
-                //slotImage.transform.localScale = new Vector2(1.15f, 1.15f);
-                slotImage.transform.DOScale(1.3f, time);
-                break;
-
-            case 3:
-                //slotImage.transform.localScale = new Vector2(1.15f, 1.15f);
-                slotImage.transform.DOScale(1.45f, time);
-                break;
-
-            case 4:
-                //slotImage.transform.localScale = new Vector2(1.15f, 1.15f);
-                slotImage.transform.DOScale(1.3f, time);
-                break;
-
-            case 5:
-                //slotImage.transform.localScale = new Vector2(0.87f, 0.87f);
-                slotImage.transform.DOScale(1.3f, time);
-                break;
-
-            case 6:
-                //slotImage.transform.localScale = new Vector2(0.87f, 0.87f);
-                slotImage.transform.DOScale(1.45f, time);
-                break;
-
-            case 7:
-                //slotImage.transform.localScale = new Vector2(1.7f, 1.7f);
-                slotImage.transform.DOScale(1.3f, time);
-                break;
-
-            case 8:
-                //slotImage.transform.localScale = new Vector2(1.7f, 1.7f);
-                slotImage.transform.DOScale(1.45f, time);
-                break;
-
-            case 9:
-                //slotImage.transform.localScale = new Vector2(1.7f, 1.7f);
-                slotImage.transform.DOScale(1.3f, time);
-                break;
-
-            case 10:
-                //slotImage.transform.localScale = new Vector2(1.7f, 1.7f);
-                slotImage.transform.DOScale(1.3f, time);
-                break;
-
-            case 11:
-                //slotImage.transform.localScale = new Vector2(1.7f, 1.7f);
-                slotImage.transform.DOScale(1.9f, time);
-                break;
-
-            case 12:
-                //slotImage.transform.localScale = new Vector2(1.7f, 1.7f);
-                slotImage.transform.DOScale(1.6f, time);
-                break;
-            
-            case 13:
-                //slotImage.transform.localScale = new Vector2(1.7f, 1.7f);
-                slotImage.transform.DOScale(1.6f, time);
-                break;
-            
-            case 14:
-                //slotImage.transform.localScale = new Vector2(1.7f, 1.7f);
-                slotImage.transform.DOScale(1.48f, time);
-                break;
-
-            default:
-                slotImage.transform.DOScale(1f, time);
-                break;
-        }
+        Color tint = dimmed ? dimmedSymbolColor : Color.white;
+        tint.a = resultImage.color.a;
+        resultImage.color = tint;
     }
 
-    // Per-symbol scale for the win animation object. Starts equal to SetSymbolSize; tune to the PNG sequences.
-    private void SetAnimationSymbolSize(Transform animTransform, int symbolID)
+    private void SetAllCellsDimmed(bool dimmed)
     {
-        float scale = symbolID switch
-        {
-            0 => 1.42f,
-            1 => 1.5f,
-            2 => 1.3f,
-            3 => 1.45f,
-            4 => 1.3f,
-            5 => 1.3f,
-            6 => 1.45f,
-            7 => 1.3f,
-            8 => 1.45f,
-            9 => 1.3f,
-            10 => 1.3f,
-            11 => 1.9f,
-            12 => 1.6f,
-            13 => 1.6f,
-            14 => 1.48f,
-            _ => 1f
-        };
-        animTransform.localScale = Vector3.one * scale;
+        foreach (SlotImage reel in _resultImages)
+            foreach (Image image in reel.slotImages)
+                SetResultImageDimmed(image, dimmed);
+    }
+
+    // Reel symbol scale from Symbol Animations (Symbol Scale); 1 while unset.
+    private void SetSymbolSize(Image slotImage, int symbolID)
+    {
+        float scale = symbolID < symbolAnimations.Count ? symbolAnimations[symbolID].symbolScale : 0f;
+        slotImage.transform.localScale = Vector3.one * (scale > 0f ? scale : 1f);
+    }
+
+    // Win animation width and height from Symbol Animations (Animation Size); the cell's own size while unset.
+    private void SetAnimationSymbolSize(RectTransform anim, int symbolID)
+    {
+        if (!_animCellSizes.TryGetValue(anim, out Vector2 cellSize)) _animCellSizes[anim] = cellSize = anim.rect.size;
+        Vector2 size = symbolAnimations[symbolID].animationSize;
+        SetAnimationSize(anim, size.x > 0f && size.y > 0f ? size : cellSize);
+    }
+
+    private static void SetAnimationSize(RectTransform anim, Vector2 size)
+    {
+        anim.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, size.x);
+        anim.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, size.y);
     }
 
     private void ResetOverlays()
     {
-        ResetWinAnimations();
-        winAmountBigText.gameObject.SetActive(false);
-        foreach (var lineWinText in lineWinTexts)
-        {
-            lineWinText.gameObject.SetActive(false);
-        }
+        ResetWinAnimations(winAnimationImages, rippleAnimationImages, _resultImages);
+        SetAllCellsDimmed(false);
+        if (starValueTexts == null) return;
+        foreach (ValueTextSlot reel in starValueTexts)
+            foreach (TMP_Text valueText in reel.texts)
+                if (valueText) valueText.gameObject.SetActive(false);
     }
 
     #endregion
@@ -882,8 +712,22 @@ public class AnimSlot
 }
 
 [Serializable]
+public class ValueTextSlot
+{
+    public List<TMP_Text> texts = new List<TMP_Text>(3);
+}
+
+[Serializable]
 public class SymbolFrames
 {
     public List<Sprite> frames = new List<Sprite>();
     public float animationSpeed = 5f; // ImageAnimation.AnimationSpeed for this symbol; 5 = the old shared speed
+    public List<Sprite> rippleStartFrames = new List<Sprite>(); // RippleAnimation plays these once with the symbol; empty = no ripple
+    public List<Sprite> rippleLoopFrames = new List<Sprite>(); // then loops these until the next spin
+    [Tooltip("Ripple's AnimationSpeed (higher = faster). 0 = same frame rate as the symbol.")]
+    public float rippleSpeed;
+    [Tooltip("Scale of this symbol on the reels. 0 = 1.")]
+    public float symbolScale = 1f;
+    [Tooltip("Width and height (UI px) of this symbol's win animation. 0 = the cell's own size.")]
+    public Vector2 animationSize;
 }

@@ -112,68 +112,40 @@ public class SymbolInfoCard : MonoBehaviour
         autoCloseCoroutine = StartCoroutine(AutoCloseTimer(autoCloseDuration));
     }
 
-    // Symbol IDs whose card should show only a description, with no name and no multipliers.
-    private const int BonusWheelSymbolId = 11;
-    private const int Scatter1SymbolId = 12;
-    private const int Scatter2SymbolId = 13;
-    private const int Scatter3SymbolId = 14;
+    private const int RedStarSymbolId = 1;
+    private const int YellowStarSymbolId = 2;
+    private const int ScatterSymbolId = 3;
+    private const int GreenStarSymbolId = 4;
 
-
-    private static readonly System.Collections.Generic.Dictionary<int, string> DescriptionOnlySymbols =
-        new System.Collections.Generic.Dictionary<int, string>
-        {
-            { BonusWheelSymbolId, "Line up 3 Bonus Wheel symbols on the payline to trigger the Prize Wheel" },
-            { Scatter1SymbolId, "Scatter Symbol" },
-            { Scatter2SymbolId, "Scatter Symbol" },
-            { Scatter3SymbolId, "Scatter Symbol" }
-        };
-
+    // Stars pay their own cash value, so the card shows the range one star can pay at the current bet.
     private void SetupCardContent(int symbolId, SocketIOManager socketManager, int betCounter)
     {
         if (infoText == null) return;
 
-        Symbol symbolInfo = null;
-        if (socketManager != null && socketManager.initUIData != null && socketManager.initUIData.paylines != null && socketManager.initUIData.paylines.symbols != null)
+        if (symbolId == ScatterSymbolId)
         {
-            symbolInfo = socketManager.initUIData.paylines.symbols.Find(s => s.id == symbolId);
+            SetDescriptionState("Land 5 or more Super Stars scatters to trigger the Jackpot Bonus");
+            return;
         }
 
-        if (symbolInfo == null)
+        BucksPays bucksPays = socketManager?.features?.bucksPays;
+        StarValues star = symbolId switch
+        {
+            RedStarSymbolId => bucksPays?.redStar,
+            YellowStarSymbolId => bucksPays?.yellowStar,
+            GreenStarSymbolId => bucksPays?.greenStar,
+            _ => null
+        };
+
+        GameData gameData = socketManager?.initialData;
+        if (star == null || gameData?.bets == null || betCounter < 0 || betCounter >= gameData.bets.Count)
         {
             SetDescriptionState("");
             return;
         }
 
-        // Description-only symbols (WILD, Scatter, Super Wheel Bonus): no name, no multipliers.
-        if (DescriptionOnlySymbols.TryGetValue(symbolId, out string descriptionOverride))
-        {
-            string description = descriptionOverride;
-            SetDescriptionState(description);
-            return;
-        }
-
-        string headingText = "";
-        string payoutText = "";
-
-        if (socketManager.initialData != null && socketManager.initialData.bets != null && betCounter >= 0 && betCounter < socketManager.initialData.bets.Count
-            && symbolInfo.multiplier != null && symbolInfo.multiplier.Count > 0)
-        {
-            double bet = socketManager.initialData.bets[betCounter];
-            int matchCount = 5;
-            for (int m = symbolInfo.multiplier.Count - 1; m >= 0; m--)
-            {
-                double win = symbolInfo.multiplier[m];
-                if (win != 0)
-                {
-                    double payout = win * bet;
-                    headingText += (headingText.Length > 0 ? "\n" : "") + $"x{matchCount}";
-                    payoutText += (payoutText.Length > 0 ? "\n" : "") + $"{payout:0.##}";
-                }
-                matchCount--;
-            }
-        }
-
-        SetMultiplierState(headingText, payoutText);
+        double totalBet = gameData.bets[betCounter] * gameData.totalLines;
+        SetMultiplierState("Pays", $"{star.minMultiplier * totalBet:0.##} - {star.maxMultiplier * totalBet:0.##}");
     }
 
     // Shows only the description text and hides the multiplier heading/value fields.
