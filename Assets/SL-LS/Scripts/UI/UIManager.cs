@@ -1429,6 +1429,7 @@ public class UIManager : MonoBehaviour
 
         // After OpenPopup: the skeletons only initialise once their parent is active.
         bool isBig = type == WinPopupType.BigWin; // Huge reuses the Mega skeleton: only two exist
+        if (isBig) audioController.PlayBigWin(); else audioController.PlayMegaWin();
         activeWinSpine = PlayWinSpineIn(isBig ? bigWinSpine : megaWinSpine, isBig ? megaWinSpine : bigWinSpine);
         activeWinSpinePortrait = PlayWinSpineIn(isBig ? bigWinSpinePortrait : megaWinSpinePortrait, isBig ? megaWinSpinePortrait : bigWinSpinePortrait);
 

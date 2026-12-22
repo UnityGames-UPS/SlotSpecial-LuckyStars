@@ -8,7 +8,10 @@ using System.Collections;
 
 public class SlotManager : MonoBehaviour
 {
+    private const int RedStarSymbolId = 1;
+    private const int YellowStarSymbolId = 2;
     private const int ScatterSymbolId = 3;
+    private const int GreenStarSymbolId = 4;
     private const int BonusFreeSpinSymbolId = 5; // +1 spin Star: free spins draw the backend's scatter (FREE_SPIN spot) as this
 
     [Header("Sprites")]
@@ -96,7 +99,7 @@ public class SlotManager : MonoBehaviour
     {
         shuffleSlotImages();
 
-        SetupSymbolClickHandlers();
+        //SetupSymbolClickHandlers();
 
     }
 
@@ -364,6 +367,7 @@ public class SlotManager : MonoBehaviour
             yield return StopTweening(reels[i], i, _stopSpinToggle || isTurbo);
 
             audioController.PlayReelStop();
+            if (ReelHasStar(matrix, i)) audioController.PlayStarAppear();
             if (isTurbo && !_stopSpinToggle) yield return new WaitForSeconds(0.08f); // turbo: quick left→right stagger
         }
         isTweening = false;
@@ -371,6 +375,17 @@ public class SlotManager : MonoBehaviour
 
         yield return _alltweens[^1].WaitForCompletion();
         KillAllTweens();
+    }
+
+    // True when the landed reel (column of matrix[row][reel]) shows a red, yellow or green star.
+    private static bool ReelHasStar(List<List<string>> matrix, int reel)
+    {
+        for (int row = 0; row < matrix.Count; row++)
+        {
+            if (reel >= matrix[row].Count || !int.TryParse(matrix[row][reel], out int id)) continue;
+            if (id == RedStarSymbolId || id == YellowStarSymbolId || id == GreenStarSymbolId) return true;
+        }
+        return false;
     }
     #endregion
 
@@ -428,7 +443,6 @@ public class SlotManager : MonoBehaviour
     {
         if (payload.winAmount > 0)
         {
-            audioController.PlayNormalWin();
             uiManager.UpdateWin(payload.winAmount, true);
             uiManager.UpdateBalance(uiManager.currentBalance + payload.winAmount, true);
         }

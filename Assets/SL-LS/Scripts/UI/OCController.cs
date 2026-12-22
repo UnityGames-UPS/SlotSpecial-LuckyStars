@@ -211,37 +211,37 @@ public class OCController : MonoBehaviour
             }
         }
 
-        // 7. Update Info Page Scroll Object Height (1080 for Landscape, 1920 for Mobile Portrait)
-        if (infoPageScrollObject != null)
-        {
-            float targetHeight = isMobilePortrait ? 1920f : 1080f;
-            Vector2 targetScrollSize = new Vector2(infoPageScrollObject.sizeDelta.x, targetHeight);
-            if (transitionDuration > 0)
-            {
-                Tween scrollTween = infoPageScrollObject.DOSizeDelta(targetScrollSize, transitionDuration).SetEase(Ease.OutCubic);
-                activeTweens.Add(scrollTween);
-            }
-            else
-            {
-                infoPageScrollObject.sizeDelta = targetScrollSize;
-            }
-        }
+        // // 7. Update Info Page Scroll Object Height (1080 for Landscape, 1920 for Mobile Portrait)
+        // if (infoPageScrollObject != null)
+        // {
+        //     float targetHeight = isMobilePortrait ? 1920f : 1080f;
+        //     Vector2 targetScrollSize = new Vector2(infoPageScrollObject.sizeDelta.x, targetHeight);
+        //     if (transitionDuration > 0)
+        //     {
+        //         Tween scrollTween = infoPageScrollObject.DOSizeDelta(targetScrollSize, transitionDuration).SetEase(Ease.OutCubic);
+        //         activeTweens.Add(scrollTween);
+        //     }
+        //     else
+        //     {
+        //         infoPageScrollObject.sizeDelta = targetScrollSize;
+        //     }
+        // }
 
-        // 8. Update Guide Scroll Object Height (1080 for Landscape, 1920 for Mobile Portrait)
-        if (guideScrollObject != null)
-        {
-            float targetHeight = isMobilePortrait ? 1920f : 1080f;
-            Vector2 targetScrollSize = new Vector2(guideScrollObject.sizeDelta.x, targetHeight);
-            if (transitionDuration > 0)
-            {
-                Tween scrollTween = guideScrollObject.DOSizeDelta(targetScrollSize, transitionDuration).SetEase(Ease.OutCubic);
-                activeTweens.Add(scrollTween);
-            }
-            else
-            {
-                guideScrollObject.sizeDelta = targetScrollSize;
-            }
-        }
+        // // 8. Update Guide Scroll Object Height (1080 for Landscape, 1920 for Mobile Portrait)
+        // if (guideScrollObject != null)
+        // {
+        //     float targetHeight = isMobilePortrait ? 1920f : 1080f;
+        //     Vector2 targetScrollSize = new Vector2(guideScrollObject.sizeDelta.x, targetHeight);
+        //     if (transitionDuration > 0)
+        //     {
+        //         Tween scrollTween = guideScrollObject.DOSizeDelta(targetScrollSize, transitionDuration).SetEase(Ease.OutCubic);
+        //         activeTweens.Add(scrollTween);
+        //     }
+        //     else
+        //     {
+        //         guideScrollObject.sizeDelta = targetScrollSize;
+        //     }
+        // }
     }
 
     private void KillActiveTweens()

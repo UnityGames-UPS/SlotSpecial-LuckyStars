@@ -8,11 +8,14 @@ internal class AudioController : MonoBehaviour
     [SerializeField] private AudioSource sfxSource;        // every other one-shot SFX, via PlayOneShot so they layer instead of cutting each other off
 
     [Header("Background")]
-    [SerializeField] private AudioClip bgMusic; // bg music.mp3
+    [SerializeField] private AudioClip bgMusic; // lucky star/bg.mp3
 
     [Header("Reel Sounds")]
-    [SerializeField] private AudioClip reelSpinning;   // reel spining.mp3
-    [SerializeField] private AudioClip reelStop;        // reel stop.mp3
+    [SerializeField] private AudioClip reelSpinning;   // lucky star/reel spinig.mp3
+    [SerializeField] private AudioClip reelStop;        // lucky star/reel stop.mp3
+
+    [Header("Stars")]
+    [SerializeField] private AudioClip starAppear;      // lucky star/yellow and red star appear.mp3 — any star landing on a reel
 
     [Header("UI Sounds")]
     [SerializeField] private AudioClip uiButton;        // universal all button.mp3
@@ -22,8 +25,8 @@ internal class AudioController : MonoBehaviour
     [SerializeField] private AudioClip autoplaySelect;  // hold for auto numbers select.mp3
 
     [Header("Wins")]
-    [SerializeField] private AudioClip normalWin; // normal win small wins.mp3
-    [SerializeField] private AudioClip totalWin;  // total win.mp3
+    [SerializeField] private AudioClip bigWin;  // lucky star/big win.mp3
+    [SerializeField] private AudioClip megaWin; // lucky star/mega win.mp3 — Huge and Mega popups
 
     private bool isGameMuted = false;
     private bool isMusicMuted = false;
@@ -124,8 +127,9 @@ internal class AudioController : MonoBehaviour
         PlaySfx(autoplaySelect);
     }
 
-    internal void PlayNormalWin() => PlaySfx(normalWin);
-    internal void PlayTotalWin() => PlaySfx(totalWin);
+    internal void PlayBigWin() => PlaySfx(bigWin);
+    internal void PlayMegaWin() => PlaySfx(megaWin);
+    internal void PlayStarAppear() => PlaySfx(starAppear);
 
     // Stop-and-replace — only for the reel spin loop and its stop hit, where interrupting the
     // currently playing clip is the desired behavior (starting a new spin should cut the old one).
