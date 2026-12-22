@@ -441,10 +441,12 @@ public class SlotManager : MonoBehaviour
     // A bonus trigger spin then animates its scatters (the trigger symbols) before the bonus starts.
     private IEnumerator ShowWinsRoutine(Payload payload)
     {
+        UIManager.WinPopupType? popupType = uiManager.GetWinPopupType(payload.winAmount);
         if (payload.winAmount > 0)
         {
             uiManager.UpdateWin(payload.winAmount, true);
-            uiManager.UpdateBalance(uiManager.currentBalance + payload.winAmount, true);
+            // A Big/Huge/Mega win pays into the balance on TAKE (or auto take), after the popup.
+            if (!popupType.HasValue) uiManager.UpdateBalance(uiManager.currentBalance + payload.winAmount, true);
         }
 
         List<StarHit> stars = payload.bucksPays?.stars;
@@ -466,12 +468,12 @@ public class SlotManager : MonoBehaviour
             yield return new WaitForSeconds(winDisplayDuration);
         }
 
-        UIManager.WinPopupType? popupType = uiManager.GetWinPopupType(payload.winAmount);
         if (popupType.HasValue)
         {
             bool popupClosed = false;
             uiManager.ShowUniversalWinPopup(popupType.Value, payload.winAmount, _isAutoSpin, () => popupClosed = true);
             yield return new WaitUntil(() => popupClosed);
+            uiManager.UpdateBalance(uiManager.currentBalance + payload.winAmount, true);
         }
 
         List<ScatterHit> scatters = payload.scatterWins?.scatterHits;
