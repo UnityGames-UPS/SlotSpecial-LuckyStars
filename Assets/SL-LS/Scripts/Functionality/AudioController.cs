@@ -27,6 +27,10 @@ internal class AudioController : MonoBehaviour
     [Header("Wins")]
     [SerializeField] private AudioClip bigWin;  // lucky star/big win.mp3
     [SerializeField] private AudioClip megaWin; // lucky star/mega win.mp3 — Huge and Mega popups
+    [SerializeField] private AudioClip bonusTotalWin; // lucky star/TotalWinPopup.wav — bonus TOTAL WIN popup
+
+    [Header("Bonus")]
+    [SerializeField] private AudioClip freeSpinTrigger; // lucky star/FreeSpinTrigger.wav — trigger scatters animate
 
     private bool isGameMuted = false;
     private bool isMusicMuted = false;
@@ -130,6 +134,8 @@ internal class AudioController : MonoBehaviour
     internal void PlayBigWin() => PlaySfx(bigWin);
     internal void PlayMegaWin() => PlaySfx(megaWin);
     internal void PlayStarAppear() => PlaySfx(starAppear);
+    internal void PlayFreeSpinTrigger() => PlaySfx(freeSpinTrigger);
+    internal void PlayBonusTotalWin() => PlaySfx(bonusTotalWin);
 
     // Stop-and-replace — only for the reel spin loop and its stop hit, where interrupting the
     // currently playing clip is the desired behavior (starting a new spin should cut the old one).

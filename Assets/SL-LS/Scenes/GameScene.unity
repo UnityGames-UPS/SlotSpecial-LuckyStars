@@ -5896,6 +5896,8 @@ MonoBehaviour:
   autoplaySelect: {fileID: 8300000, guid: 8297a5af4724549c2be7a003c87c0e64, type: 3}
   bigWin: {fileID: 8300000, guid: 3c97da555664b4d99aead032059a607e, type: 3}
   megaWin: {fileID: 8300000, guid: 6d1f55bc3dc154e29b2935f7ceecdca0, type: 3}
+  bonusTotalWin: {fileID: 8300000, guid: ed05319751fc74567b5b29dfafb71f2e, type: 3}
+  freeSpinTrigger: {fileID: 8300000, guid: da568016441e844c196c1e4ffe9cc1d7, type: 3}
 --- !u!82 &216658444
 AudioSource:
   m_ObjectHideFlags: 0
@@ -30157,6 +30159,7 @@ MonoBehaviour:
   sparkleLife: 1
   sparkleSpread: 30
   uiManager: {fileID: 65615876}
+  audioController: {fileID: 216658443}
   totalWinPopup: {fileID: 514097020}
   fadeToBlack: 0.3
   blackHold: 0.8

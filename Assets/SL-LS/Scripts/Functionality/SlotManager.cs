@@ -480,6 +480,7 @@ public class SlotManager : MonoBehaviour
         if (!payload.isJackpotBonusTriggered || scatters == null || scatters.Count == 0) yield break;
 
         ResetOverlays(); // the star wins and their values make way for the scatters
+        audioController.PlayFreeSpinTrigger();
         SetAllCellsDimmed(true);
         foreach (ScatterHit scatter in scatters)
         {

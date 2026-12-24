@@ -72,6 +72,7 @@ public class JackpotBonusManager : MonoBehaviour
 
     [Header("Managers")]
     [SerializeField] private UIManager uiManager;
+    [SerializeField] private AudioController audioController;
     [SerializeField] private TotalWinPopup totalWinPopup;
 
     [Header("Timings (seconds, from the clip)")]
@@ -257,6 +258,7 @@ public class JackpotBonusManager : MonoBehaviour
         yield return new WaitForSeconds(popupDelay);
         totalBox.SetAsLastSibling(); // above TotalWin's dim: the clip keeps the box bright behind the popup
         bool[] starsWon = Array.ConvertAll(lines, l => l != null && l.collectedSpots > 0);
+        audioController.PlayBonusTotalWin();
         yield return totalWinPopup.Play(bonus.CoinWin, bonus.totalBonusWinCash, starsWon,
             onCollect: () =>
             {
